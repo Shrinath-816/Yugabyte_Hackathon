@@ -1,0 +1,1 @@
+"""Resolver agent node placeholder."""

@@ -1,0 +1,1 @@
+"""Ticket execution service placeholder."""
