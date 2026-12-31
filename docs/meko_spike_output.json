@@ -1,1 +1,950 @@
-[]
+[
+  {
+    "test": "T1",
+    "tool": "list_tools",
+    "arguments": {},
+    "isError": false,
+    "structuredContent": {
+      "count": 49,
+      "names": [
+        "knowledgebase_search",
+        "knowledgebase_delete_document",
+        "context_search",
+        "memory_add",
+        "memory_delete_by_id",
+        "memory_search",
+        "memory_get_by_id",
+        "memory_get_all",
+        "memory_promote",
+        "memory_update",
+        "memory_delete_all",
+        "conversation_create",
+        "conversation_add_message",
+        "conversation_get",
+        "conversation_list",
+        "conversation_update",
+        "conversation_delete",
+        "datapack_create",
+        "datapack_list",
+        "datapack_search",
+        "datapack_describe",
+        "datapack_update",
+        "datapack_delete",
+        "datapack_share",
+        "datapack_share_revoke",
+        "track_token_usage",
+        "artifact_put",
+        "artifact_get",
+        "knowledgebase_upload_document",
+        "knowledgebase_document_status",
+        "project_list",
+        "project_describe",
+        "project_stats",
+        "project_create",
+        "project_update",
+        "project_folder_create",
+        "project_folder_update",
+        "project_add_datapack",
+        "project_remove_datapack",
+        "project_members",
+        "project_share",
+        "project_change_role",
+        "project_folder_delete",
+        "project_delete",
+        "project_unshare",
+        "selflearning_status",
+        "selflearning_query_log",
+        "selflearning_shortfalls",
+        "selflearning_verify"
+      ]
+    },
+    "content_texts": [],
+    "latency_ms": 3081.3
+  },
+  {
+    "test": "T2",
+    "tool": "datapack_create",
+    "arguments": {
+      "name": "fixonce-spike",
+      "description": "FixOnce P0.3 spike datapack"
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\"error\": \"conversation_id_required\", \"detail\": \"Pass conversation_id from the stored chat (conversation_create / add_message).\"}"
+    ],
+    "latency_ms": 1233.7
+  },
+  {
+    "test": "T2.rest_fallback",
+    "tool": "REST POST https://api.mekodata.ai/api/v1/datapacks",
+    "arguments": {
+      "name": "fixonce-spike",
+      "description": "FixOnce P0.3 spike datapack"
+    },
+    "isError": false,
+    "structuredContent": {
+      "http_status": 201,
+      "data": {
+        "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+        "agent_id": "meko_agent",
+        "name": "fixonce-spike",
+        "mcp_user_name": "",
+        "mcp_server": {
+          "url": "",
+          "api_key": ""
+        },
+        "db_access": {
+          "user_name": "",
+          "password": "",
+          "conn_str": ""
+        }
+      }
+    },
+    "content_texts": [
+      "{\"data\":{\"datapack_id\":\"37864707-140d-4333-8c89-df9b7137797c\",\"agent_id\":\"meko_agent\",\"name\":\"fixonce-spike\",\"mcp_user_name\":\"\",\"mcp_server\":{\"url\":\"\",\"api_key\":\"\"},\"db_access\":{\"user_name\":\"\",\"password\":\"\",\"conn_str\":\"\"}}}\n"
+    ],
+    "latency_ms": 1829.8
+  },
+  {
+    "test": "T2.describe",
+    "tool": "datapack_describe",
+    "arguments": {
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "include_status": true
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\"error\": \"conversation_id_required\", \"detail\": \"Pass conversation_id from the stored chat (conversation_create / add_message).\"}"
+    ],
+    "latency_ms": 1041.6
+  },
+  {
+    "test": "T3",
+    "tool": "conversation_create",
+    "arguments": {
+      "agent_id": "curator",
+      "session_id": "spike-t3",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "title": "spike t3"
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"id\": \"0a7896ec1be285c8204ae1fa3367c41a\",\n  \"agent_id\": \"curator\",\n  \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\",\n  \"app_id\": null,\n  \"run_id\": null,\n  \"title\": \"spike t3\",\n  \"metadata\": {},\n  \"created_at\": \"2026-12-30T18:18:36.698518+00:00\",\n  \"updated_at\": \"2026-12-30T18:18:36.698518+00:00\"\n}"
+    ],
+    "latency_ms": 1242.4
+  },
+  {
+    "test": "T3",
+    "tool": "memory_add",
+    "arguments": {
+      "text": "[RESOLUTION] area=auth | symptoms=SSO login redirect loop after IdP certificate rotation | cause=stale IdP certificate fingerprint | confirm_with=saml_cert_check | fix=refresh_saml_metadata(tenant_id=account.tenant_id) | src=SPIKE-T3",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "agent_id": "curator",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "run_id": "spike-t3",
+      "metadata": "{\"type\": \"resolution\", \"source\": \"seeded_test\"}"
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": [\n    {\n      \"id\": \"bffe5d97-67a2-4f4b-b5d2-1e4ba45ad3b6\",\n      \"memory\": \"[RESOLUTION] area=auth | symptoms=SSO login redirect loop after IdP certificate rotation | cause=stale IdP certificate fingerprint | confirm_with=saml_cert_check | fix=refresh_saml_metadata(tenant_id=account.tenant_id) | src=SPIKE-T3\",\n      \"event\": \"ADD\",\n      \"actor_id\": null,\n      \"role\": \"user\"\n    }\n  ]\n}"
+    ],
+    "latency_ms": 1512.1
+  },
+  {
+    "test": "T3.poll.0",
+    "tool": "context_search",
+    "arguments": {
+      "query": "users stuck in SSO redirect loop after certificate rotation",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "agent_id": "memory_scout",
+      "limit": 5
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": {\n    \"knowledge_base\": [],\n    \"memory\": [\n      {\n        \"id\": \"bffe5d97-67a2-4f4b-b5d2-1e4ba45ad3b6\",\n        \"memory\": \"[RESOLUTION] area=auth | symptoms=SSO login redirect loop after IdP certificate rotation | cause=stale IdP certificate fingerprint | confirm_with=saml_cert_check | fix=refresh_saml_metadata(tenant_id=account.tenant_id) | src=SPIKE-T3\",\n        \"hash\": \"5dfd2842d3c06dacae4f5c6ac8dcff78\",\n        \"metadata\": {\n          \"type\": \"resolution\",\n          \"source\": \"seeded_test\",\n          \"meko_datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\"\n        },\n        \"score\": 0.6917815235383316,\n        \"created_at\": \"2026-12-30T18:18:38.199025+00:00\",\n        \"updated_at\": \"2026-12-30T18:18:38.199025+00:00\",\n        \"raw_similarity_score\": 0.6917815235383316,\n        \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\",\n        \"agent_id\": \"curator\",\n        \"run_id\": \"0a7896ec1be285c8204ae1fa3367c41a\",\n        \"role\": \"user\"\n      }\n    ],\n    \"conversation\": {\n      \"hits\": [],\n      \"thread\": []\n    }\n  },\n  \"token_savings\": {\n    \"total_tokens\": 10000,\n    \"memory\": {\n      \"tokens_sent\": 200,\n      \"tokens_saved\": 9800\n    },\n    \"tokens_saved\": 9800\n  },\n  \"match_quality\": \"mid\",\n  \"agent_hint\": \"Partial match: use these results, and tell the user what is missing.\"\n}"
+    ],
+    "latency_ms": 2344.4
+  },
+  {
+    "test": "T3.context_no_agent",
+    "tool": "context_search",
+    "arguments": {
+      "query": "users stuck in SSO redirect loop after certificate rotation",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "limit": 5
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": {\n    \"knowledge_base\": [],\n    \"memory\": [\n      {\n        \"id\": \"bffe5d97-67a2-4f4b-b5d2-1e4ba45ad3b6\",\n        \"memory\": \"[RESOLUTION] area=auth | symptoms=SSO login redirect loop after IdP certificate rotation | cause=stale IdP certificate fingerprint | confirm_with=saml_cert_check | fix=refresh_saml_metadata(tenant_id=account.tenant_id) | src=SPIKE-T3\",\n        \"hash\": \"5dfd2842d3c06dacae4f5c6ac8dcff78\",\n        \"metadata\": {\n          \"type\": \"resolution\",\n          \"source\": \"seeded_test\",\n          \"meko_datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\"\n        },\n        \"score\": 0.6917814601696043,\n        \"created_at\": \"2026-12-30T18:18:38.199025+00:00\",\n        \"updated_at\": \"2026-12-30T18:18:38.199025+00:00\",\n        \"raw_similarity_score\": 0.6917814601696043,\n        \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\",\n        \"agent_id\": \"curator\",\n        \"run_id\": \"0a7896ec1be285c8204ae1fa3367c41a\",\n        \"role\": \"user\"\n      }\n    ],\n    \"conversation\": {\n      \"hits\": [],\n      \"thread\": []\n    }\n  },\n  \"token_savings\": {\n    \"total_tokens\": 10000,\n    \"memory\": {\n      \"tokens_sent\": 200,\n      \"tokens_saved\": 9800\n    },\n    \"tokens_saved\": 9800\n  },\n  \"match_quality\": \"mid\",\n  \"agent_hint\": \"Partial match: use these results, and tell the user what is missing.\"\n}"
+    ],
+    "latency_ms": 2352.8
+  },
+  {
+    "test": "T3.memory_scout",
+    "tool": "memory_search",
+    "arguments": {
+      "query": "users stuck in SSO redirect loop after certificate rotation",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "agent_id": "memory_scout",
+      "limit": 5
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": [\n    {\n      \"id\": \"bffe5d97-67a2-4f4b-b5d2-1e4ba45ad3b6\",\n      \"memory\": \"[RESOLUTION] area=auth | symptoms=SSO login redirect loop after IdP certificate rotation | cause=stale IdP certificate fingerprint | confirm_with=saml_cert_check | fix=refresh_saml_metadata(tenant_id=account.tenant_id) | src=SPIKE-T3\",\n      \"hash\": \"5dfd2842d3c06dacae4f5c6ac8dcff78\",\n      \"metadata\": {\n        \"type\": \"resolution\",\n        \"source\": \"seeded_test\",\n        \"meko_datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\"\n      },\n      \"score\": 0.691749315526948,\n      \"created_at\": \"2026-12-30T18:18:38.199025+00:00\",\n      \"updated_at\": \"2026-12-30T18:18:38.199025+00:00\",\n      \"raw_similarity_score\": 0.691749315526948,\n      \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\",\n      \"agent_id\": \"curator\",\n      \"run_id\": \"0a7896ec1be285c8204ae1fa3367c41a\",\n      \"role\": \"user\"\n    }\n  ]\n}"
+    ],
+    "latency_ms": 1741.1
+  },
+  {
+    "test": "T3.memory_no_agent",
+    "tool": "memory_search",
+    "arguments": {
+      "query": "users stuck in SSO redirect loop after certificate rotation",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "limit": 5
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": [\n    {\n      \"id\": \"bffe5d97-67a2-4f4b-b5d2-1e4ba45ad3b6\",\n      \"memory\": \"[RESOLUTION] area=auth | symptoms=SSO login redirect loop after IdP certificate rotation | cause=stale IdP certificate fingerprint | confirm_with=saml_cert_check | fix=refresh_saml_metadata(tenant_id=account.tenant_id) | src=SPIKE-T3\",\n      \"hash\": \"5dfd2842d3c06dacae4f5c6ac8dcff78\",\n      \"metadata\": {\n        \"type\": \"resolution\",\n        \"source\": \"seeded_test\",\n        \"meko_datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\"\n      },\n      \"score\": 0.691764364446925,\n      \"created_at\": \"2026-12-30T18:18:38.199025+00:00\",\n      \"updated_at\": \"2026-12-30T18:18:38.199025+00:00\",\n      \"raw_similarity_score\": 0.691764364446925,\n      \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\",\n      \"agent_id\": \"curator\",\n      \"run_id\": \"0a7896ec1be285c8204ae1fa3367c41a\",\n      \"role\": \"user\"\n    }\n  ]\n}"
+    ],
+    "latency_ms": 1727.6
+  },
+  {
+    "test": "T4.promote",
+    "tool": "memory_promote",
+    "arguments": {
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "memory_ids": [
+        "bffe5d97-67a2-4f4b-b5d2-1e4ba45ad3b6"
+      ],
+      "agent_id": "curator",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c"
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"inserted_ids\": [\n    \"bffe5d97-67a2-4f4b-b5d2-1e4ba45ad3b6\"\n  ],\n  \"updated_ids\": [],\n  \"not_found_ids\": []\n}"
+    ],
+    "latency_ms": 1144.1
+  },
+  {
+    "test": "T4.context_scout",
+    "tool": "context_search",
+    "arguments": {
+      "query": "users stuck in SSO redirect loop after certificate rotation",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "agent_id": "memory_scout",
+      "limit": 5
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": {\n    \"knowledge_base\": [],\n    \"memory\": [],\n    \"conversation\": {\n      \"hits\": [],\n      \"thread\": []\n    }\n  },\n  \"token_savings\": {\n    \"total_tokens\": 10000\n  },\n  \"match_quality\": \"low\",\n  \"agent_hint\": \"Weak or no match: do not guess; tell the user this datapack does not cover it.\"\n}"
+    ],
+    "latency_ms": 2120.7
+  },
+  {
+    "test": "T4.context_no_agent",
+    "tool": "context_search",
+    "arguments": {
+      "query": "users stuck in SSO redirect loop after certificate rotation",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "limit": 5
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": {\n    \"knowledge_base\": [],\n    \"memory\": [],\n    \"conversation\": {\n      \"hits\": [],\n      \"thread\": []\n    }\n  },\n  \"token_savings\": {\n    \"total_tokens\": 10000\n  },\n  \"match_quality\": \"low\",\n  \"agent_hint\": \"Weak or no match: do not guess; tell the user this datapack does not cover it.\"\n}"
+    ],
+    "latency_ms": 2139.5
+  },
+  {
+    "test": "T4.memory_scout",
+    "tool": "memory_search",
+    "arguments": {
+      "query": "users stuck in SSO redirect loop after certificate rotation",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "agent_id": "memory_scout",
+      "limit": 5
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": []\n}"
+    ],
+    "latency_ms": 1843.6
+  },
+  {
+    "test": "T4.memory_no_agent",
+    "tool": "memory_search",
+    "arguments": {
+      "query": "users stuck in SSO redirect loop after certificate rotation",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "limit": 5
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": []\n}"
+    ],
+    "latency_ms": 1739.3
+  },
+  {
+    "test": "T4.describe",
+    "tool": "datapack_describe",
+    "arguments": {
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "include_status": true
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\"error\": \"conversation_id_required\", \"detail\": \"Pass conversation_id from the stored chat (conversation_create / add_message).\"}"
+    ],
+    "latency_ms": 1230.1
+  },
+  {
+    "test": "T5.upload_request",
+    "tool": "knowledgebase_upload_document",
+    "arguments": {
+      "filename": "spike_doc.md",
+      "size": 209,
+      "content_hash": "adb9d84cdbc9f2e32ee7b03c5813576acfbe8477aeb8923d8b1c7e4c7089ec43",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "content_head_base64": "IyBGaXhPbmNlIFNwaWtlIFJ1bmJvb2sNCg0KU3Bpa2UgdmVyaWZpY2F0aW9uIGRvY3VtZW50IGZvciBQMC4zIGtub3dsZWRnZSBiYXNlIGluZ2VzdGlvbi4NClVuaXF1ZSBtYXJrZXI6IEZJWE9OQ0UtU1BJS0UtS0ItVE9LRU4uDQpEaWFnbm9zdGljIGhpbnQ6IGNoZWNrIHNhbWxfY2VydF9jaGVjayBmb3IgY2VydGlmaWNhdGUgZmluZ2VycHJpbnQgbWlzbWF0Y2guDQo=",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "agent_id": "supervisor"
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\",\n  \"url\": \"https://meko-kb-uploads-launch-1.s3.us-east-2.amazonaws.com\",\n  \"fields\": {\n    \"X-Amz-Algorithm\": \"AWS4-HMAC-SHA256\",\n    \"X-Amz-Credential\": \"AKIA26DARBTXYWK353TO/20261230/us-east-2/s3/aws4_request\",\n    \"X-Amz-Date\": \"20261230T181900Z\",\n    \"X-Amz-Signature\": \"9725f480d82a669bef125516d78c2a1b32a0b2ca76236fefe8de59e937ae2e5d\",\n    \"key\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac/37864707-140d-4333-8c89-df9b7137797c/adb9d84cdbc9f2e32ee7b03c5813576acfbe8477aeb8923d8b1c7e4c7089ec43/spike_doc.md\",\n    \"policy\": \"eyJjb25kaXRpb25zIjpbeyJYLUFtei1BbGdvcml0aG0iOiJBV1M0LUhNQUMtU0hBMjU2In0seyJidWNrZXQiOiJtZWtvLWtiLXVwbG9hZHMtbGF1bmNoLTEifSx7IlgtQW16LUNyZWRlbnRpYWwiOiJBS0lBMjZEQVJCVFhZV0szNTNUTy8yMDI2MTIzMC91cy1lYXN0LTIvczMvYXdzNF9yZXF1ZXN0In0seyJYLUFtei1EYXRlIjoiMjAyNjEyMzBUMTgxOTAwWiJ9LFsiY29udGVudC1sZW5ndGgtcmFuZ2UiLDIwOSwyMDldLFsiZXEiLCIkeC1hbXotY2hlY2tzdW0tc2hhMjU2IiwicmJuWVROdko4dU11NTdBOFdCTlhhcysraEhldXVKSTlpeHgrVEhDSjdFTT0iXSx7ImtleSI6IjVkYmU0NTNlLTM5YTktNGRjYS1iYzkzLWNjNDdiMzE4YjlhYy8zNzg2NDcwNy0xNDBkLTQzMzMtOGM4OS1kZjliNzEzNzc5N2MvYWRiOWQ4NGNkYmM5ZjJlMzJlZTdiMDNjNTgxMzU3NmFjZmJlODQ3N2FlYjg5MjNkOGIxYzdlNGM3MDg5ZWM0My9zcGlrZV9kb2MubWQifV0sImV4cGlyYXRpb24iOiIyMDI2LTEyLTMwVDE4OjI0OjAwWiJ9\",\n    \"x-amz-checksum-sha256\": \"rbnYTNvJ8uMu57A8WBNXas++hHeuuJI9ixx+THCJ7EM=\"\n  },\n  \"key\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac/37864707-140d-4333-8c89-df9b7137797c/adb9d84cdbc9f2e32ee7b03c5813576acfbe8477aeb8923d8b1c7e4c7089ec43/spike_doc.md\",\n  \"already_uploaded\": false\n}"
+    ],
+    "latency_ms": 1166.6
+  },
+  {
+    "test": "T5.s3_post",
+    "tool": "REST POST https://meko-kb-uploads-launch-1.s3.us-east-2.amazonaws.com",
+    "arguments": {
+      "filename": "spike_doc.md",
+      "size": 209,
+      "field_names": [
+        "X-Amz-Algorithm",
+        "X-Amz-Credential",
+        "X-Amz-Date",
+        "X-Amz-Signature",
+        "key",
+        "policy",
+        "x-amz-checksum-sha256"
+      ]
+    },
+    "isError": false,
+    "structuredContent": {
+      "http_status": 204,
+      "text": ""
+    },
+    "content_texts": [
+      ""
+    ],
+    "latency_ms": 944.7
+  },
+  {
+    "test": "T5.status.1",
+    "tool": "knowledgebase_document_status",
+    "arguments": {
+      "document_key": "5dbe453e-39a9-4dca-bc93-cc47b318b9ac/37864707-140d-4333-8c89-df9b7137797c/adb9d84cdbc9f2e32ee7b03c5813576acfbe8477aeb8923d8b1c7e4c7089ec43/spike_doc.md",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c"
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"index_name\": \"datapacks.knowledge_bases\",\n  \"source_uri\": \"s3://meko-kb-uploads-launch-1/5dbe453e-39a9-4dca-bc93-cc47b318b9ac/37864707-140d-4333-8c89-df9b7137797c/\",\n  \"document_name\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac/37864707-140d-4333-8c89-df9b7137797c/adb9d84cdbc9f2e32ee7b03c5813576acfbe8477aeb8923d8b1c7e4c7089ec43/spike_doc.md\",\n  \"document_status\": \"QUEUED\",\n  \"chunks_processed\": null,\n  \"document\": {\n    \"status\": \"QUEUED\"\n  },\n  \"document_key\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac/37864707-140d-4333-8c89-df9b7137797c/adb9d84cdbc9f2e32ee7b03c5813576acfbe8477aeb8923d8b1c7e4c7089ec43/spike_doc.md\",\n  \"filename\": \"spike_doc.md\",\n  \"state\": \"indexing\",\n  \"message\": \"The file is registered and being indexed.\"\n}"
+    ],
+    "latency_ms": 1228.9
+  },
+  {
+    "test": "T5.status.2",
+    "tool": "knowledgebase_document_status",
+    "arguments": {
+      "document_key": "5dbe453e-39a9-4dca-bc93-cc47b318b9ac/37864707-140d-4333-8c89-df9b7137797c/adb9d84cdbc9f2e32ee7b03c5813576acfbe8477aeb8923d8b1c7e4c7089ec43/spike_doc.md",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c"
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"index_name\": \"datapacks.knowledge_bases\",\n  \"source_uri\": \"s3://meko-kb-uploads-launch-1/5dbe453e-39a9-4dca-bc93-cc47b318b9ac/37864707-140d-4333-8c89-df9b7137797c/\",\n  \"document_name\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac/37864707-140d-4333-8c89-df9b7137797c/adb9d84cdbc9f2e32ee7b03c5813576acfbe8477aeb8923d8b1c7e4c7089ec43/spike_doc.md\",\n  \"document_status\": \"COMPLETED\",\n  \"chunks_processed\": 1,\n  \"document\": {\n    \"chunks_processed\": 1,\n    \"uploaded_at\": \"2026-12-30T18:19:02Z\",\n    \"size_bytes\": 209,\n    \"status\": \"COMPLETED\"\n  },\n  \"document_key\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac/37864707-140d-4333-8c89-df9b7137797c/adb9d84cdbc9f2e32ee7b03c5813576acfbe8477aeb8923d8b1c7e4c7089ec43/spike_doc.md\",\n  \"filename\": \"spike_doc.md\",\n  \"state\": \"completed\",\n  \"message\": \"The file is indexed and searchable.\"\n}"
+    ],
+    "latency_ms": 1152.8
+  },
+  {
+    "test": "T5.search",
+    "tool": "knowledgebase_search",
+    "arguments": {
+      "query": "FIXONCE-SPIKE-KB-TOKEN saml_cert_check",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "limit": 5
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": [\n    {\n      \"id\": \"94c3a1a0-9c76-5239-8e8b-3b4b76b992c2\",\n      \"chunk_text\": \"Section: FixOnce Spike Runbook\\n\\nSpike verification document for P0.3 knowledge base ingestion. Unique marker: FIXONCE-SPIKE-KB-TOKEN. Diagnostic hint: check saml_cert_check for certificate fingerprint mismatch.\",\n      \"document_id\": \"f952a85f-5994-4f43-a4df-49e21b0772f0\",\n      \"metadata_filters\": {},\n      \"distance\": 0.2779217285896758,\n      \"match_type\": \"semantic\",\n      \"rerank_score\": 0.9997870379470358\n    },\n    {\n      \"id\": \"ef3b2c29-4b09-4fc3-9a87-5248c764ebe0\",\n      \"chunk_text\": \"[RESOLUTION] area=auth | symptoms=SSO login redirect loop after IdP certificate rotation | cause=stale IdP certificate fingerprint | confirm_with=saml_cert_check | fix=refresh_saml_metadata(tenant_id=account.tenant_id) | src=SPIKE-T3\",\n      \"document_id\": \"0a7896ec-1be2-85c8-204a-e1fa3367c41a\",\n      \"metadata_filters\": {\n        \"source\": \"memory\",\n        \"agent_id\": \"curator\",\n        \"memory_id\": \"bffe5d97-67a2-4f4b-b5d2-1e4ba45ad3b6\"\n      },\n      \"distance\": 1.0005433258221372,\n      \"match_type\": \"semantic\",\n      \"rerank_score\": 0.8690455172722038\n    }\n  ],\n  \"count\": 2\n}"
+    ],
+    "latency_ms": 1424.1
+  },
+  {
+    "test": "T6.create",
+    "tool": "conversation_create",
+    "arguments": {
+      "agent_id": "supervisor",
+      "session_id": "spike-t6",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "title": "spike t6 trace",
+      "metadata": "{\"spike\": \"T6\"}"
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"id\": \"73a7ff6158280947b5a14c9edcf39992\",\n  \"agent_id\": \"supervisor\",\n  \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\",\n  \"app_id\": null,\n  \"run_id\": null,\n  \"title\": \"spike t6 trace\",\n  \"metadata\": {\n    \"spike\": \"T6\"\n  },\n  \"created_at\": \"2026-12-30T18:19:16.898698+00:00\",\n  \"updated_at\": \"2026-12-30T18:19:16.898698+00:00\"\n}"
+    ],
+    "latency_ms": 1268.0
+  },
+  {
+    "test": "T6.add_message",
+    "tool": "conversation_add_message",
+    "arguments": {
+      "conversation_id": "73a7ff6158280947b5a14c9edcf39992",
+      "agent_id": "supervisor",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "input": "SSO redirect loop after cert rotation",
+      "output": "Proposed refresh_saml_metadata(tenant_id=account.tenant_id)",
+      "reasoning": "saml_cert_check failed confirming stale fingerprint.",
+      "plan": [
+        "Run saml_cert_check diagnostic",
+        "Apply refresh_saml_metadata fix"
+      ]
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"status\": \"accepted\",\n  \"message_id\": \"cba05aa2f46e777e6de5f82f444f332e\",\n  \"conversation_id\": \"73a7ff6158280947b5a14c9edcf39992\"\n}"
+    ],
+    "latency_ms": 1662.1
+  },
+  {
+    "test": "T6.track_token_usage",
+    "tool": "track_token_usage",
+    "arguments": {
+      "conversation_id": "73a7ff6158280947b5a14c9edcf39992",
+      "name": "investigator",
+      "input_tokens": 120,
+      "output_tokens": 45,
+      "total_tokens": 165,
+      "model": "claude-sonnet-5-6",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "message_id": "cba05aa2f46e777e6de5f82f444f332e"
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\"recorded\":true}"
+    ],
+    "latency_ms": 1142.0
+  },
+  {
+    "test": "T6.get",
+    "tool": "conversation_get",
+    "arguments": {
+      "conversation_id": "73a7ff6158280947b5a14c9edcf39992",
+      "agent_id": "supervisor",
+      "include_messages": true,
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c"
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"id\": \"73a7ff6158280947b5a14c9edcf39992\",\n  \"agent_id\": \"supervisor\",\n  \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\",\n  \"app_id\": null,\n  \"run_id\": null,\n  \"title\": \"spike t6 trace\",\n  \"metadata\": \"{'spike': 'T6'}\",\n  \"created_at\": \"2026-12-30 18:19:16.898000+00:00\",\n  \"updated_at\": \"2026-12-30 18:19:16.898000+00:00\",\n  \"message_count\": 0,\n  \"messages\": []\n}"
+    ],
+    "latency_ms": 1629.9
+  },
+  {
+    "test": "T7.put",
+    "tool": "artifact_put",
+    "arguments": {
+      "filename": "spike-t7.json",
+      "content_base64": "eyJzcGlrZSI6ICJUNyIsICJvayI6IHRydWV9",
+      "content_type": "application/json",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "agent_id": "investigator"
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"artifact_id\": \"ba84f507-1859-414b-bcce-578b1fb498be\",\n  \"content_hash\": \"ea412259f74a8a1f5eb7e1ea21067f466d8e1cd92883f05d74e974828ce0f938\",\n  \"filename\": \"spike-t7.json\",\n  \"content_type\": \"application/json\",\n  \"size_bytes\": 27,\n  \"stored_in\": \"db\"\n}"
+    ],
+    "latency_ms": 1199.2
+  },
+  {
+    "test": "T7.get",
+    "tool": "artifact_get",
+    "arguments": {
+      "content_hash": "ea412259f74a8a1f5eb7e1ea21067f466d8e1cd92883f05d74e974828ce0f938",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "agent_id": "investigator"
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"artifact_id\": \"ba84f507-1859-414b-bcce-578b1fb498be\",\n  \"content_hash\": \"ea412259f74a8a1f5eb7e1ea21067f466d8e1cd92883f05d74e974828ce0f938\",\n  \"filename\": \"spike-t7.json\",\n  \"content_type\": \"application/json\",\n  \"size_bytes\": 27,\n  \"stored_in\": \"db\",\n  \"content_base64\": \"eyJzcGlrZSI6ICJUNyIsICJvayI6IHRydWV9\"\n}"
+    ],
+    "latency_ms": 1285.4
+  },
+  {
+    "test": "T8.status",
+    "tool": "selflearning_status",
+    "arguments": {
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a"
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\",\n  \"window\": {\n    \"from\": \"2026-12-17T00:00:00Z\",\n    \"to\": \"2026-12-31T00:00:00Z\"\n  },\n  \"quality\": {\n    \"pct\": 0,\n    \"potential_pct\": 100,\n    \"searches\": 4,\n    \"high\": 0\n  },\n  \"todos\": [\n    {\n      \"id\": \"add_content\",\n      \"group\": \"setup\",\n      \"state\": \"done\",\n      \"title\": \"Add your first document or memory\",\n      \"why\": \"Searches need something to find. Upload a document or add a memory so your agents have context to search.\",\n      \"searches\": 0,\n      \"points\": 0,\n      \"shortfall\": [],\n      \"examples\": []\n    },\n    {\n      \"id\": \"first_searches\",\n      \"group\": \"setup\",\n      \"state\": \"done\",\n      \"title\": \"Run your first searches from an agent\",\n      \"why\": \"The list can only tell you what to fix once agents have searched. Connect an agent and run a few searches.\",\n      \"searches\": 0,\n      \"points\": 0,\n      \"shortfall\": [],\n      \"examples\": []\n    },\n    {\n      \"id\": \"add_context\",\n      \"group\": \"improve\",\n      \"state\": \"todo\",\n      \"title\": \"Add context for 4 searches that found little or nothing\",\n      \"why\": \"These searches found little or nothing, usually because the datapack does not cover the topic yet. Add a memory or a document that answers them, then re-run them to check.\",\n      \"searches\": 4,\n      \"points\": 100,\n      \"shortfall\": [\n        {\n          \"field\": \"category\",\n          \"op\": \"eq\",\n          \"value\": \"coverage\"\n        }\n      ],\n      \"examples\": [\n        {\n          \"log_id\": \"e2ffbc90-0011-4fa4-8cdd-3ed04211ade1\",\n          \"label\": \"users stuck in SSO redirect loop after certificate rotation\",\n          \"detail\": \"below the quality floor\",\n          \"count\": 2\n        },\n        {\n          \"log_id\": \"86e13967-4281-4322-bb4f-ae359ddee24a\",\n          \"label\": \"users stuck in SSO redirect loop after certificate rotation\",\n          \"detail\": \"partial match\",\n          \"count\": 2\n        }\n      ]\n    },\n    {\n      \"id\": \"save_test_prompts\",\n      \"group\": \"maintain\",\n      \"state\": \"todo\",\n      \"title\": \"Save a search as a test prompt\",\n      \"why\": \"A saved search can be replayed after you add context, so you can see whether the fix worked.\",\n      \"searches\": 4,\n      \"points\": 0,\n      \"shortfall\": [\n        {\n          \"field\": \"band\",\n          \"op\": \"in\",\n          \"value\": [\n            \"mid\",\n            \"low\"\n          ]\n        }\n      ],\n      \"examples\": []\n    }\n  ],\n  \"open_fixes\": [\n    \"add_context\"\n  ],\n  \"breakdown\": {\n    \"totals\": {\n      \"avg_score\": 0.6918,\n      \"avg_elapsed_ms\": 1023.3,\n      \"searches\": 4,\n      \"zero_results\": 2\n    },\n    \"by_band\": {\n      \"high\": 0,\n      \"mid\": 2,\n      \"low\": 2\n    },\n    \"by_category\": [\n      {\n        \"category\": \"coverage\",\n        \"count\": 4\n      }\n    ],\n    \"by_reason\": [\n      {\n        \"reason\": \"below_floor\",\n        \"category\": \"coverage\",\n        \"sub_types\": [\n          {\n            \"sub_type\": \"knowledge_base\",\n            \"count\": 2\n          }\n        ],\n        \"count\": 2\n      },\n      {\n        \"reason\": \"partial_match\",\n        \"category\": \"coverage\",\n        \"sub_types\": [\n          {\n            \"sub_type\": \"knowledge_base\",\n            \"count\": 2\n          }\n        ],\n        \"count\": 2\n      }\n    ]\n  },\n  \"history\": [\n    {\n      \"id\": \"first_searches\",\n      \"kind\": \"completed\",\n      \"title\": \"Run your first searches from an agent\",\n      \"completed_at\": \"2026-12-30T18:19:27.375509Z\"\n    },\n    {\n      \"id\": \"add_content\",\n      \"kind\": \"completed\",\n      \"title\": \"Add your first document or memory\",\n      \"completed_at\": \"2026-12-30T18:19:27.349159Z\"\n    }\n  ],\n  \"hint\": \"Read the searches behind a to-do with selflearning_shortfalls(todo_id=...), fix with memory_add or knowledgebase_upload_document, then check it with selflearning_verify.\"\n}"
+    ],
+    "latency_ms": 1603.7
+  },
+  {
+    "test": "T8.query_log",
+    "tool": "selflearning_query_log",
+    "arguments": {
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "band": "all",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a"
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\",\n  \"band\": \"all\",\n  \"last\": \"7d\",\n  \"page\": 1,\n  \"page_size\": 10,\n  \"total\": 4,\n  \"has_more\": false,\n  \"rows\": [\n    {\n      \"id\": \"e2ffbc90-0011-4fa4-8cdd-3ed04211ade1\",\n      \"searched_at\": \"2026-12-30T18:18:54.780608Z\",\n      \"query\": \"users stuck in SSO redirect loop after certificate rotation\",\n      \"band\": \"low\",\n      \"best_score\": null,\n      \"best_source\": null,\n      \"result_count\": 0,\n      \"reason\": \"below_floor\",\n      \"category\": \"coverage\",\n      \"sub_type\": \"knowledge_base\",\n      \"todos\": [\n        \"add_context\"\n      ],\n      \"agent_id\": null,\n      \"note\": \"There were matches, but all were below the quality floor.\"\n    },\n    {\n      \"id\": \"4b883c5b-3b5b-4737-a927-2f03c91cc6de\",\n      \"searched_at\": \"2026-12-30T18:18:52.696128Z\",\n      \"query\": \"users stuck in SSO redirect loop after certificate rotation\",\n      \"band\": \"low\",\n      \"best_score\": null,\n      \"best_source\": null,\n      \"result_count\": 0,\n      \"reason\": \"below_floor\",\n      \"category\": \"coverage\",\n      \"sub_type\": \"knowledge_base\",\n      \"todos\": [\n        \"add_context\"\n      ],\n      \"agent_id\": \"memory_scout\",\n      \"note\": \"There were matches, but all were below the quality floor.\"\n    },\n    {\n      \"id\": \"86e13967-4281-4322-bb4f-ae359ddee24a\",\n      \"searched_at\": \"2026-12-30T18:18:42.905022Z\",\n      \"query\": \"users stuck in SSO redirect loop after certificate rotation\",\n      \"band\": \"mid\",\n      \"best_score\": 0.6918,\n      \"best_source\": \"memory\",\n      \"result_count\": 1,\n      \"reason\": \"partial_match\",\n      \"category\": \"coverage\",\n      \"sub_type\": \"knowledge_base\",\n      \"todos\": [\n        \"add_context\"\n      ],\n      \"agent_id\": null,\n      \"note\": \"The datapack partly covers this.\"\n    },\n    {\n      \"id\": \"1a86374a-d8ee-4a4c-9998-7d7cd52ed96e\",\n      \"searched_at\": \"2026-12-30T18:18:40.610651Z\",\n      \"query\": \"users stuck in SSO redirect loop after certificate rotation\",\n      \"band\": \"mid\",\n      \"best_score\": 0.6918,\n      \"best_source\": \"memory\",\n      \"result_count\": 1,\n      \"reason\": \"partial_match\",\n      \"category\": \"coverage\",\n      \"sub_type\": \"knowledge_base\",\n      \"todos\": [\n        \"add_context\"\n      ],\n      \"agent_id\": \"memory_scout\",\n      \"note\": \"The datapack partly covers this.\"\n    }\n  ]\n}"
+    ],
+    "latency_ms": 1198.0
+  },
+  {
+    "test": "T8.verify",
+    "tool": "selflearning_verify",
+    "arguments": {
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "log_id": "e2ffbc90-0011-4fa4-8cdd-3ed04211ade1",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a"
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\",\n  \"test_prompt_id\": \"ffab6d8a-33d4-4e1a-800a-bf6b40c2709c\",\n  \"query\": \"users stuck in SSO redirect loop after certificate rotation\",\n  \"before\": {\n    \"run_no\": null,\n    \"band\": \"low\",\n    \"best_score\": null,\n    \"source\": \"baseline\"\n  },\n  \"after\": {\n    \"run_no\": 1,\n    \"band\": \"high\",\n    \"best_score\": 0.9037\n  },\n  \"outcome\": \"improved\",\n  \"change\": null,\n  \"nothing_added_since_last_run\": false,\n  \"indexing\": false,\n  \"added_since_last_run\": [],\n  \"hits_above_mid\": 2,\n  \"top_results\": [\n    {\n      \"score\": 0.9037206476337973,\n      \"ts\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"s\": \"memory\",\n      \"id\": \"1325537c-fd92-422c-9f9d-972327b1fbbb\",\n      \"title\": \"User is experiencing an SSO redirect loop following a certificate rotation.\",\n      \"kind\": \"memory\"\n    },\n    {\n      \"score\": 0.7610894296618875,\n      \"ts\": null,\n      \"s\": \"conversation\",\n      \"id\": \"cba05aa2-f46e-777e-6de5-f82f444f332e\",\n      \"title\": \"SSO redirect loop after cert rotation Proposed refresh_saml_metadata(tenant_id=account.tenant_id)\",\n      \"kind\": \"message\"\n    }\n  ],\n  \"hint\": \"The fix helped.\"\n}"
+    ],
+    "latency_ms": 3489.7
+  },
+  {
+    "test": "T9",
+    "tool": "manual_portal_check",
+    "arguments": {},
+    "isError": false,
+    "structuredContent": {
+      "status": "pending_human_verification"
+    },
+    "content_texts": [
+      "Pending human inspection of Meko portal usage page before/after spike and credit balance."
+    ],
+    "latency_ms": 0
+  },
+  {
+    "test": "T10.add",
+    "tool": "memory_add",
+    "arguments": {
+      "text": "[RESOLUTION] area=webhooks | symptoms=HMAC signature mismatch on webhook delivery | cause=rotated signing secret | confirm_with=webhook_signature_check | fix=resync_webhook_secret(endpoint_id=account.webhook_endpoint_id) | src=SPIKE-T10-DEL",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "agent_id": "curator",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "run_id": "spike-t10",
+      "metadata": "{\"type\": \"resolution\", \"source\": \"seeded_test\"}"
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": [\n    {\n      \"id\": \"2185a9e4-8e48-4d18-85a3-980506f802bb\",\n      \"memory\": \"[RESOLUTION] area=webhooks | symptoms=HMAC signature mismatch on webhook delivery | cause=rotated signing secret | confirm_with=webhook_signature_check | fix=resync_webhook_secret(endpoint_id=account.webhook_endpoint_id) | src=SPIKE-T10-DEL\",\n      \"event\": \"ADD\",\n      \"actor_id\": null,\n      \"role\": \"user\"\n    }\n  ]\n}"
+    ],
+    "latency_ms": 1536.6
+  },
+  {
+    "test": "T10.promote",
+    "tool": "memory_promote",
+    "arguments": {
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "memory_ids": [
+        "2185a9e4-8e48-4d18-85a3-980506f802bb"
+      ],
+      "agent_id": "curator",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c"
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"inserted_ids\": [\n    \"2185a9e4-8e48-4d18-85a3-980506f802bb\"\n  ],\n  \"updated_ids\": [],\n  \"not_found_ids\": []\n}"
+    ],
+    "latency_ms": 1842.6
+  },
+  {
+    "test": "T10.delete_promoted",
+    "tool": "memory_delete_by_id",
+    "arguments": {
+      "memory_id": "2185a9e4-8e48-4d18-85a3-980506f802bb",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "agent_id": "curator",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c"
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\"error\": \"memory_is_promoted\", \"detail\": \"Memory 2185a9e4-8e48-4d18-85a3-980506f802bb was promoted to the datapack's shared knowledge base and evicted from the private memory store, so deletion cannot reach it. Promoted memories are not yet mutable through MCP (GH #314): an api_server endpoint for deleting or updating a promoted memory is needed first (MEKO-220). Until then, use the Cloud UI's Learnings tab.\", \"memory_id\": \"2185a9e4-8e48-4d18-85a3-980506f802bb\", \"promoted_row_id\": \"0c52a1dd-006d-4d04-a7b7-39ad90dc9bb7\", \"operation\": \"deletion\"}"
+    ],
+    "latency_ms": 1126.3
+  },
+  {
+    "test": "T10.update_promoted",
+    "tool": "memory_update",
+    "arguments": {
+      "memory_id": "bffe5d97-67a2-4f4b-b5d2-1e4ba45ad3b6",
+      "text": "[RESOLUTION] area=auth | symptoms=SSO login redirect loop after IdP certificate rotation | cause=stale IdP certificate fingerprint | confirm_with=saml_cert_check | fix=refresh_saml_metadata(tenant_id=account.tenant_id) | src=SPIKE-T3 [updated=true]",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "agent_id": "curator",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c"
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\"error\": \"memory_is_promoted\", \"detail\": \"Memory bffe5d97-67a2-4f4b-b5d2-1e4ba45ad3b6 was promoted to the datapack's shared knowledge base and evicted from the private memory store, so update cannot reach it. Promoted memories are not yet mutable through MCP (GH #314): an api_server endpoint for deleting or updating a promoted memory is needed first (MEKO-220). Until then, use the Cloud UI's Learnings tab.\", \"memory_id\": \"bffe5d97-67a2-4f4b-b5d2-1e4ba45ad3b6\", \"promoted_row_id\": \"ef3b2c29-4b09-4fc3-9a87-5248c764ebe0\", \"operation\": \"update\"}"
+    ],
+    "latency_ms": 1125.9
+  },
+  {
+    "test": "T11.1",
+    "tool": "memory_search",
+    "arguments": {
+      "query": "users stuck in SSO redirect loop after certificate rotation",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "agent_id": "memory_scout",
+      "limit": 3
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": [\n    {\n      \"id\": \"1325537c-fd92-422c-9f9d-972327b1fbbb\",\n      \"memory\": \"User is experiencing an SSO redirect loop following a certificate rotation.\",\n      \"hash\": \"c3c43bbbf21a0548da40c5fe516202e2\",\n      \"metadata\": {\n        \"meko_datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\"\n      },\n      \"score\": 0.9358291349695599,\n      \"created_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"updated_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"raw_similarity_score\": 0.9037439249877384,\n      \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\",\n      \"agent_id\": \"supervisor\",\n      \"run_id\": \"73a7ff6158280947b5a14c9edcf39992\",\n      \"attributed_to\": \"user\"\n    }\n  ]\n}"
+    ],
+    "latency_ms": 2047.7
+  },
+  {
+    "test": "T11.2",
+    "tool": "memory_search",
+    "arguments": {
+      "query": "users stuck in SSO redirect loop after certificate rotation",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "agent_id": "memory_scout",
+      "limit": 3
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": [\n    {\n      \"id\": \"1325537c-fd92-422c-9f9d-972327b1fbbb\",\n      \"memory\": \"User is experiencing an SSO redirect loop following a certificate rotation.\",\n      \"hash\": \"c3c43bbbf21a0548da40c5fe516202e2\",\n      \"metadata\": {\n        \"meko_datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\"\n      },\n      \"score\": 0.9358135964881793,\n      \"created_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"updated_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"raw_similarity_score\": 0.9037206476337973,\n      \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\",\n      \"agent_id\": \"supervisor\",\n      \"run_id\": \"73a7ff6158280947b5a14c9edcf39992\",\n      \"attributed_to\": \"user\"\n    }\n  ]\n}"
+    ],
+    "latency_ms": 1739.6
+  },
+  {
+    "test": "T11.3",
+    "tool": "memory_search",
+    "arguments": {
+      "query": "users stuck in SSO redirect loop after certificate rotation",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "agent_id": "memory_scout",
+      "limit": 3
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": [\n    {\n      \"id\": \"1325537c-fd92-422c-9f9d-972327b1fbbb\",\n      \"memory\": \"User is experiencing an SSO redirect loop following a certificate rotation.\",\n      \"hash\": \"c3c43bbbf21a0548da40c5fe516202e2\",\n      \"metadata\": {\n        \"meko_datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\"\n      },\n      \"score\": 0.9358137650891982,\n      \"created_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"updated_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"raw_similarity_score\": 0.9037206476337973,\n      \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\",\n      \"agent_id\": \"supervisor\",\n      \"run_id\": \"73a7ff6158280947b5a14c9edcf39992\",\n      \"attributed_to\": \"user\"\n    }\n  ]\n}"
+    ],
+    "latency_ms": 1843.8
+  },
+  {
+    "test": "T11.4",
+    "tool": "memory_search",
+    "arguments": {
+      "query": "users stuck in SSO redirect loop after certificate rotation",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "agent_id": "memory_scout",
+      "limit": 3
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": [\n    {\n      \"id\": \"1325537c-fd92-422c-9f9d-972327b1fbbb\",\n      \"memory\": \"User is experiencing an SSO redirect loop following a certificate rotation.\",\n      \"hash\": \"c3c43bbbf21a0548da40c5fe516202e2\",\n      \"metadata\": {\n        \"meko_datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\"\n      },\n      \"score\": 0.9358136167335992,\n      \"created_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"updated_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"raw_similarity_score\": 0.9037206476337973,\n      \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\",\n      \"agent_id\": \"supervisor\",\n      \"run_id\": \"73a7ff6158280947b5a14c9edcf39992\",\n      \"attributed_to\": \"user\"\n    }\n  ]\n}"
+    ],
+    "latency_ms": 1792.1
+  },
+  {
+    "test": "T11.5",
+    "tool": "memory_search",
+    "arguments": {
+      "query": "users stuck in SSO redirect loop after certificate rotation",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "agent_id": "memory_scout",
+      "limit": 3
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": [\n    {\n      \"id\": \"1325537c-fd92-422c-9f9d-972327b1fbbb\",\n      \"memory\": \"User is experiencing an SSO redirect loop following a certificate rotation.\",\n      \"hash\": \"c3c43bbbf21a0548da40c5fe516202e2\",\n      \"metadata\": {\n        \"meko_datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\"\n      },\n      \"score\": 0.9358383876937503,\n      \"created_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"updated_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"raw_similarity_score\": 0.9037575815406254,\n      \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\",\n      \"agent_id\": \"supervisor\",\n      \"run_id\": \"73a7ff6158280947b5a14c9edcf39992\",\n      \"attributed_to\": \"user\"\n    }\n  ]\n}"
+    ],
+    "latency_ms": 1791.7
+  },
+  {
+    "test": "T11.6",
+    "tool": "memory_search",
+    "arguments": {
+      "query": "users stuck in SSO redirect loop after certificate rotation",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "agent_id": "memory_scout",
+      "limit": 3
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": [\n    {\n      \"id\": \"1325537c-fd92-422c-9f9d-972327b1fbbb\",\n      \"memory\": \"User is experiencing an SSO redirect loop following a certificate rotation.\",\n      \"hash\": \"c3c43bbbf21a0548da40c5fe516202e2\",\n      \"metadata\": {\n        \"meko_datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\"\n      },\n      \"score\": 0.9358187943586973,\n      \"created_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"updated_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"raw_similarity_score\": 0.9037281915380461,\n      \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\",\n      \"agent_id\": \"supervisor\",\n      \"run_id\": \"73a7ff6158280947b5a14c9edcf39992\",\n      \"attributed_to\": \"user\"\n    }\n  ]\n}"
+    ],
+    "latency_ms": 1739.9
+  },
+  {
+    "test": "T11.7",
+    "tool": "memory_search",
+    "arguments": {
+      "query": "users stuck in SSO redirect loop after certificate rotation",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "agent_id": "memory_scout",
+      "limit": 3
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": [\n    {\n      \"id\": \"1325537c-fd92-422c-9f9d-972327b1fbbb\",\n      \"memory\": \"User is experiencing an SSO redirect loop following a certificate rotation.\",\n      \"hash\": \"c3c43bbbf21a0548da40c5fe516202e2\",\n      \"metadata\": {\n        \"meko_datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\"\n      },\n      \"score\": 0.9358398194731143,\n      \"created_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"updated_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"raw_similarity_score\": 0.9037597292096715,\n      \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\",\n      \"agent_id\": \"supervisor\",\n      \"run_id\": \"73a7ff6158280947b5a14c9edcf39992\",\n      \"attributed_to\": \"user\"\n    }\n  ]\n}"
+    ],
+    "latency_ms": 1726.8
+  },
+  {
+    "test": "T11.8",
+    "tool": "memory_search",
+    "arguments": {
+      "query": "users stuck in SSO redirect loop after certificate rotation",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "agent_id": "memory_scout",
+      "limit": 3
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": [\n    {\n      \"id\": \"1325537c-fd92-422c-9f9d-972327b1fbbb\",\n      \"memory\": \"User is experiencing an SSO redirect loop following a certificate rotation.\",\n      \"hash\": \"c3c43bbbf21a0548da40c5fe516202e2\",\n      \"metadata\": {\n        \"meko_datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\"\n      },\n      \"score\": 0.9358136371614174,\n      \"created_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"updated_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"raw_similarity_score\": 0.9037206476337973,\n      \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\",\n      \"agent_id\": \"supervisor\",\n      \"run_id\": \"73a7ff6158280947b5a14c9edcf39992\",\n      \"attributed_to\": \"user\"\n    }\n  ]\n}"
+    ],
+    "latency_ms": 1938.5
+  },
+  {
+    "test": "T11.9",
+    "tool": "memory_search",
+    "arguments": {
+      "query": "users stuck in SSO redirect loop after certificate rotation",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "agent_id": "memory_scout",
+      "limit": 3
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": [\n    {\n      \"id\": \"1325537c-fd92-422c-9f9d-972327b1fbbb\",\n      \"memory\": \"User is experiencing an SSO redirect loop following a certificate rotation.\",\n      \"hash\": \"c3c43bbbf21a0548da40c5fe516202e2\",\n      \"metadata\": {\n        \"meko_datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\"\n      },\n      \"score\": 0.9358291491035805,\n      \"created_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"updated_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"raw_similarity_score\": 0.9037439249877384,\n      \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\",\n      \"agent_id\": \"supervisor\",\n      \"run_id\": \"73a7ff6158280947b5a14c9edcf39992\",\n      \"attributed_to\": \"user\"\n    }\n  ]\n}"
+    ],
+    "latency_ms": 1649.7
+  },
+  {
+    "test": "T11.10",
+    "tool": "memory_search",
+    "arguments": {
+      "query": "users stuck in SSO redirect loop after certificate rotation",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "agent_id": "memory_scout",
+      "limit": 3
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": [\n    {\n      \"id\": \"1325537c-fd92-422c-9f9d-972327b1fbbb\",\n      \"memory\": \"User is experiencing an SSO redirect loop following a certificate rotation.\",\n      \"hash\": \"c3c43bbbf21a0548da40c5fe516202e2\",\n      \"metadata\": {\n        \"meko_datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\"\n      },\n      \"score\": 0.9358136371614174,\n      \"created_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"updated_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"raw_similarity_score\": 0.9037206476337973,\n      \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\",\n      \"agent_id\": \"supervisor\",\n      \"run_id\": \"73a7ff6158280947b5a14c9edcf39992\",\n      \"attributed_to\": \"user\"\n    }\n  ]\n}"
+    ],
+    "latency_ms": 1733.6
+  },
+  {
+    "test": "T11.11",
+    "tool": "memory_search",
+    "arguments": {
+      "query": "users stuck in SSO redirect loop after certificate rotation",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "agent_id": "memory_scout",
+      "limit": 3
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": [\n    {\n      \"id\": \"1325537c-fd92-422c-9f9d-972327b1fbbb\",\n      \"memory\": \"User is experiencing an SSO redirect loop following a certificate rotation.\",\n      \"hash\": \"c3c43bbbf21a0548da40c5fe516202e2\",\n      \"metadata\": {\n        \"meko_datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\"\n      },\n      \"score\": 0.9358292833251589,\n      \"created_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"updated_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"raw_similarity_score\": 0.9037439249877384,\n      \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\",\n      \"agent_id\": \"supervisor\",\n      \"run_id\": \"73a7ff6158280947b5a14c9edcf39992\",\n      \"attributed_to\": \"user\"\n    }\n  ]\n}"
+    ],
+    "latency_ms": 1760.1
+  },
+  {
+    "test": "T11.12",
+    "tool": "memory_search",
+    "arguments": {
+      "query": "users stuck in SSO redirect loop after certificate rotation",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "agent_id": "memory_scout",
+      "limit": 3
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": [\n    {\n      \"id\": \"1325537c-fd92-422c-9f9d-972327b1fbbb\",\n      \"memory\": \"User is experiencing an SSO redirect loop following a certificate rotation.\",\n      \"hash\": \"c3c43bbbf21a0548da40c5fe516202e2\",\n      \"metadata\": {\n        \"meko_datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\"\n      },\n      \"score\": 0.9358291447714296,\n      \"created_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"updated_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"raw_similarity_score\": 0.9037439249877384,\n      \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\",\n      \"agent_id\": \"supervisor\",\n      \"run_id\": \"73a7ff6158280947b5a14c9edcf39992\",\n      \"attributed_to\": \"user\"\n    }\n  ]\n}"
+    ],
+    "latency_ms": 1738.8
+  },
+  {
+    "test": "T11.13",
+    "tool": "memory_search",
+    "arguments": {
+      "query": "users stuck in SSO redirect loop after certificate rotation",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "agent_id": "memory_scout",
+      "limit": 3
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": [\n    {\n      \"id\": \"1325537c-fd92-422c-9f9d-972327b1fbbb\",\n      \"memory\": \"User is experiencing an SSO redirect loop following a certificate rotation.\",\n      \"hash\": \"c3c43bbbf21a0548da40c5fe516202e2\",\n      \"metadata\": {\n        \"meko_datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\"\n      },\n      \"score\": 0.9358137650891982,\n      \"created_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"updated_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"raw_similarity_score\": 0.9037206476337973,\n      \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\",\n      \"agent_id\": \"supervisor\",\n      \"run_id\": \"73a7ff6158280947b5a14c9edcf39992\",\n      \"attributed_to\": \"user\"\n    }\n  ]\n}"
+    ],
+    "latency_ms": 1739.7
+  },
+  {
+    "test": "T11.14",
+    "tool": "memory_search",
+    "arguments": {
+      "query": "users stuck in SSO redirect loop after certificate rotation",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "agent_id": "memory_scout",
+      "limit": 3
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": [\n    {\n      \"id\": \"1325537c-fd92-422c-9f9d-972327b1fbbb\",\n      \"memory\": \"User is experiencing an SSO redirect loop following a certificate rotation.\",\n      \"hash\": \"c3c43bbbf21a0548da40c5fe516202e2\",\n      \"metadata\": {\n        \"meko_datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\"\n      },\n      \"score\": 0.9358382699893893,\n      \"created_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"updated_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"raw_similarity_score\": 0.9037575815406254,\n      \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\",\n      \"agent_id\": \"supervisor\",\n      \"run_id\": \"73a7ff6158280947b5a14c9edcf39992\",\n      \"attributed_to\": \"user\"\n    }\n  ]\n}"
+    ],
+    "latency_ms": 1893.0
+  },
+  {
+    "test": "T11.15",
+    "tool": "memory_search",
+    "arguments": {
+      "query": "users stuck in SSO redirect loop after certificate rotation",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "agent_id": "memory_scout",
+      "limit": 3
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": [\n    {\n      \"id\": \"1325537c-fd92-422c-9f9d-972327b1fbbb\",\n      \"memory\": \"User is experiencing an SSO redirect loop following a certificate rotation.\",\n      \"hash\": \"c3c43bbbf21a0548da40c5fe516202e2\",\n      \"metadata\": {\n        \"meko_datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\"\n      },\n      \"score\": 0.93581865034094,\n      \"created_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"updated_at\": \"2026-12-30T18:19:20.445539+00:00\",\n      \"raw_similarity_score\": 0.9037281915380461,\n      \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\",\n      \"agent_id\": \"supervisor\",\n      \"run_id\": \"73a7ff6158280947b5a14c9edcf39992\",\n      \"attributed_to\": \"user\"\n    }\n  ]\n}"
+    ],
+    "latency_ms": 1672.1
+  },
+  {
+    "test": "T4.describe_with_conv",
+    "tool": "datapack_describe",
+    "arguments": {
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "include_status": true,
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a"
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"created_at\": \"2026-12-30T18:18:33.87908Z\",\n  \"updated_at\": \"2026-12-30T18:18:33.87908Z\",\n  \"datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\",\n  \"datapack_name\": \"fixonce-spike\",\n  \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\",\n  \"created_by_agent_id\": \"meko_agent\",\n  \"universe_id\": \"\",\n  \"datapack_ysql_connection_string\": \"\",\n  \"datapack_ysql_username\": \"\",\n  \"description\": \"FixOnce P0.3 spike datapack\",\n  \"datapack_owner_name\": \"Shrinath Patil\",\n  \"datapack_owner_email_id\": \"shrinathpatil632@gmail.com\",\n  \"grant\": \"owner\",\n  \"memory_count\": 1,\n  \"knowledge_count\": 3,\n  \"learnings_count\": 1,\n  \"collective_memory_count\": 2,\n  \"conversation_search_opt_out\": false,\n  \"member_invites_enabled\": false,\n  \"knowledge_chunk_count\": 3,\n  \"knowledge_base_file_count\": 1,\n  \"shared_knowledge_count\": 3,\n  \"project\": null,\n  \"folder\": null,\n  \"path\": null,\n  \"status\": {\n    \"created_at\": \"2026-12-30T18:18:33.87908Z\",\n    \"datapack_name\": \"fixonce-spike\",\n    \"datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\",\n    \"created_by_agent_id\": \"meko_agent\",\n    \"universe_id\": \"\",\n    \"datapack_ysql_connection_string\": \"\",\n    \"datapack_ysql_username\": \"\",\n    \"agent_count\": 1,\n    \"knowledge_base_count\": 1,\n    \"knowledge_base_document_count\": 1,\n    \"status\": \"active\"\n  }\n}"
+    ],
+    "latency_ms": 3961.4
+  },
+  {
+    "test": "T4.context_after_settle",
+    "tool": "context_search",
+    "arguments": {
+      "query": "users stuck in SSO redirect loop after certificate rotation",
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c",
+      "conversation_id": "0a7896ec1be285c8204ae1fa3367c41a",
+      "agent_id": "memory_scout",
+      "limit": 5
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"results\": {\n    \"knowledge_base\": [],\n    \"memory\": [\n      {\n        \"id\": \"1325537c-fd92-422c-9f9d-972327b1fbbb\",\n        \"memory\": \"User is experiencing an SSO redirect loop following a certificate rotation.\",\n        \"hash\": \"c3c43bbbf21a0548da40c5fe516202e2\",\n        \"metadata\": {\n          \"meko_datapack_id\": \"37864707-140d-4333-8c89-df9b7137797c\"\n        },\n        \"score\": 0.9358382289842617,\n        \"created_at\": \"2026-12-30T18:19:20.445539+00:00\",\n        \"updated_at\": \"2026-12-30T18:19:20.445539+00:00\",\n        \"raw_similarity_score\": 0.9037575815406254,\n        \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\",\n        \"agent_id\": \"supervisor\",\n        \"run_id\": \"73a7ff6158280947b5a14c9edcf39992\",\n        \"attributed_to\": \"user\"\n      }\n    ],\n    \"conversation\": {\n      \"hits\": [\n        {\n          \"content\": \"SSO redirect loop after cert rotation\\n\\nProposed refresh_saml_metadata(tenant_id=account.tenant_id)\",\n          \"distance\": 0.23891057033811247,\n          \"rerank_score\": 0.9927185885807116,\n          \"conversation_id\": \"73a7ff61-5828-0947-b5a1-4c9edcf39992\",\n          \"message_id\": \"cba05aa2-f46e-777e-6de5-f82f444f332e\",\n          \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\"\n        }\n      ],\n      \"thread\": [\n        {\n          \"content\": \"SSO redirect loop after cert rotation\\n\\nProposed refresh_saml_metadata(tenant_id=account.tenant_id)\",\n          \"distance\": 0.23891057033811247,\n          \"conversation_id\": \"73a7ff61-5828-0947-b5a1-4c9edcf39992\",\n          \"message_id\": \"cba05aa2-f46e-777e-6de5-f82f444f332e\",\n          \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\"\n        }\n      ]\n    }\n  },\n  \"token_savings\": {\n    \"total_tokens\": 3000,\n    \"memory\": {\n      \"tokens_sent\": 200,\n      \"tokens_saved\": 2800\n    },\n    \"conversation\": {\n      \"tokens_sent\": 1000,\n      \"tokens_saved\": 2000\n    },\n    \"tokens_saved\": 1800\n  },\n  \"match_quality\": \"high\",\n  \"agent_hint\": \"Strong match: use these results to answer.\"\n}"
+    ],
+    "latency_ms": 2247.7
+  },
+  {
+    "test": "T6.get_after_settle",
+    "tool": "conversation_get",
+    "arguments": {
+      "conversation_id": "73a7ff6158280947b5a14c9edcf39992",
+      "agent_id": "supervisor",
+      "include_messages": true,
+      "datapack_id": "37864707-140d-4333-8c89-df9b7137797c"
+    },
+    "isError": false,
+    "structuredContent": null,
+    "content_texts": [
+      "{\n  \"id\": \"73a7ff6158280947b5a14c9edcf39992\",\n  \"agent_id\": \"supervisor\",\n  \"user_id\": \"5dbe453e-39a9-4dca-bc93-cc47b318b9ac\",\n  \"app_id\": null,\n  \"run_id\": null,\n  \"title\": \"spike t6 trace\",\n  \"metadata\": \"{'spike': 'T6'}\",\n  \"created_at\": \"2026-12-30 18:19:16.898000+00:00\",\n  \"updated_at\": \"2026-12-30 18:19:22.786000+00:00\",\n  \"message_count\": 1,\n  \"messages\": [\n    {\n      \"message_id\": \"cba05aa2f46e777e6de5f82f444f332e\",\n      \"conversation_id\": \"73a7ff6158280947b5a14c9edcf39992\",\n      \"input\": \"SSO redirect loop after cert rotation\",\n      \"output\": \"Proposed refresh_saml_metadata(tenant_id=account.tenant_id)\",\n      \"reasoning\": \"saml_cert_check failed confirming stale fingerprint.\",\n      \"plan\": [\n        \"Run saml_cert_check diagnostic\",\n        \"Apply refresh_saml_metadata fix\"\n      ],\n      \"metadata\": {},\n      \"created_at\": \"2026-12-30 18:19:18.425000+00:00\"\n    }\n  ]\n}"
+    ],
+    "latency_ms": 1426.8
+  }
+]
