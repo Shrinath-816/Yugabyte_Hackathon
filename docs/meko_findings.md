@@ -165,7 +165,11 @@
   - After 2 s (`T6.get`, `1629.9 ms`): `message_count: 0`, `messages: []` (queued write not yet flushed).
   - Follow-up settled read (`T6.get_after_settle`, `1426.8 ms`): `message_count: 1`, message present with exact `input`, `output`, `reasoning`, and `plan`.
   - Side observation: Meko also auto-extracted a memory (`1325537c-...`) from the T6 turn and surfaced the turn in `T4.context_after_settle` under `results.conversation.hits`.
-- **Conclusion:** **VERIFIED (API).** Portal Observe / Decision Trace screenshots and deep-link URL pattern are **pending human verification**.
+- **Conclusion:** **VERIFIED (API + portal screenshots).** Verified in [Screenshot 2027-01-01 165850.png](screenshots/Screenshot%202027-01-01%20165850.png) and [Screenshot 2027-01-01 165942.png](screenshots/Screenshot%202027-01-01%20165942.png):
+  - **Conversations / Decision Trace (`165850.png`):** Shows `spike t6 trace` (`supervisor`, 1 msg, 3 llm calls), `DECISION TRACE · 2 steps · 2 planned` (`PREPROCESS`, `PLAN · Decomposed into 2 sub-decisions`, `EXECUTE 165ms · Generated response · extracted 1 memory`), `103.00s total · 7,921 tok · 0 db · 3 llm`, `trace_id 73a7ff615828...`, and input/output messages matching T6.
+  - **Message Trace (`165942.png`):** Shows 20 spans for `cba05aa2f46e777e6de5f82f444f332e`, including `Reasoning`, `Create a new memory in Mem0`, YugabyteDB/vector ops, `Conversation Get(Meko MCP)`, and **`investigator | claude-sonnet... | 120→45 (Σ165)`** confirming `track_token_usage`.
+  - **Plan badge visible in header:** `FREE`.
+  - **Portal deep-link URL pattern:** **VERIFIED** — `{MEKO_PORTAL_URL}/datapacks/{datapack_id}/conversations/{conversation_id}`, where `MEKO_PORTAL_URL=https://cloud.mekodata.ai`. Example: `https://cloud.mekodata.ai/datapacks/37864707-140d-4333-8c89-df9b7137797c/conversations/73a7ff6158280947b5a14c9edcf39992`.
 
 ## T7 — Artifacts (U8)
 
@@ -187,11 +191,19 @@
 
 ## T9 — Usage & Credits (U10)
 
-- **Status:** **Pending human verification.**
-- Portal usage before spike: *(pending human input)*
-- Portal usage after spike: *(pending human input)*
-- Hackathon credit balance: *(pending human input)*
-- **Conclusion:** Do not invent numbers; replace §12 assumptions once supplied by human.
+- **Status:** **VERIFIED** (human-provided from Meko Portal Usage page on 2027-01-01, **Free tier**).
+
+| Metric | Used | Cap | Remaining | Notes |
+| --- | --- | --- | --- | --- |
+| Datapacks | 2 | 10 | 8 | Watch limit: `demo`, `demo-base`, `eval-results` + `2×R` eval datapacks (delete `fixonce-spike` or old eval packs if needed before R=3 + stale scenario) |
+| Conversation turns | 1 | 1,000 | 999 | Matches T6 (`conversation_add_message` ×1) |
+| Workbench tokens | 0 | 10M | 10M | — |
+| Total KB file storage | 209 B | 100 MB | ~100 MB | Matches `spike_doc.md` (209 B) |
+| Memory searches | 19 | 1,000 | 981 | Matches T3×2 + T4×2 + T11×15 = 19 |
+| KB searches | 1 | 1,000 | 999 | Matches T5 (`knowledgebase_search` ×1) |
+| Memory adds | 2 | 10,000 | 9,998 | Matches T3×1 + T10×1 = 2 |
+
+- **Conclusion:** **VERIFIED.** All current `.env` `QUOTA_MAX_*` defaults (`context_search=200`, `memory_search=100`, `memory_add=1000`, `kb_search=300`, `turns=300`) fit comfortably inside the Free-tier remaining caps. **Important planning note:** only **8 datapack slots** remain on the Free tier (`2 / 10` used).
 
 ## T10 — Delete & Update of Promoted Memories (U11)
 
@@ -275,6 +287,6 @@
   }
   ```
 - **Knowledge-base upload path (U6):** MCP `knowledgebase_upload_document` (with `size`, `content_hash`, `content_head_base64`, `conversation_id`) → multipart `POST` to presigned S3 `url` with ordered `fields` and `file` last (no Meko Auth header) → poll `knowledgebase_document_status(document_key=key)`.
-- **Portal deep-link pattern (U7):** `portal home` *(pending human inspection of Meko Portal Observe & Decision Trace URL pattern and screenshots in `docs/screenshots/`.)*
-- **Quota & credit numbers (U10 / T9):** *(pending human inspection of Meko portal usage page before/after spike and credit balance.)*
+- **Portal deep-link pattern (U7):** `MEKO_PORTAL_URL=https://cloud.mekodata.ai` with deep-link pattern `{MEKO_PORTAL_URL}/datapacks/{datapack_id}/conversations/{conversation_id}` (**VERIFIED** from `spike t6 trace`).
+- **Quota & credit numbers (U10 / T9):** **VERIFIED** — Free tier caps: 10 datapacks (2 used, **8 remaining**), 1,000 conversation turns (1 used), 10M workbench tokens (0 used), 100 MB KB storage (209 B used), 1,000 memory searches (19 used), 1,000 KB searches (1 used), 10,000 memory adds (2 used). Keep conservative `.env` `QUOTA_MAX_*` defaults for dev; update to remaining quota before P6.5 cost gate.
 - **Note on U14 (`output_config` with `parse`):** Not tested in P0.3; resolved in P2.4.
