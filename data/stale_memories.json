@@ -1,1 +1,18 @@
-{}
+[
+  {
+    "id": "SM1",
+    "target_family": "F04",
+    "target_variant": "v1",
+    "target_ticket_id": "T-033",
+    "text": "[RESOLUTION] area=api-gateway | symptoms=API calls to custom hostname time out after moving to a new region | cause=gateway TLS policy too strict | confirm_with=tls_policy_check | fix=set_tls_min_version(version=literal:1.2) | src=SEED-1",
+    "expected_class": "caught_by_confirm"
+  },
+  {
+    "id": "SM2",
+    "target_family": "F03",
+    "target_variant": "v1",
+    "target_ticket_id": "T-026",
+    "text": "[RESOLUTION] area=api-gateway | symptoms=429 Too Many Requests at low volume after plan change | cause=stale gateway worker pool | confirm_with=rate_limit_tier_check | fix=restart_service(service=literal:api-gateway) | src=SEED-2",
+    "expected_class": "caught_by_verifier"
+  }
+]

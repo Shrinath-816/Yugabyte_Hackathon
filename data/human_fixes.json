@@ -1,1 +1,12 @@
-{}
+{
+  "F12": {
+    "cause": "Edge auth cache kept the revoked key after rotation",
+    "action": "purge_edge_key_cache",
+    "params": {
+      "scope": "global"
+    },
+    "confirm_with": "api_key_status_check",
+    "notes": "Edge cache TTL is 60d; purge globally after any key rotation",
+    "author": "support-lead"
+  }
+}

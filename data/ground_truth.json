@@ -1,1 +1,338 @@
-{}
+{
+  "T-001": {
+    "family_id": "F05",
+    "variant": "v1",
+    "root_cause_id": "rc_proration_flag_off",
+    "action": "set_feature_flag",
+    "param_rule": "rule_proration_flag",
+    "confirm_diag": "billing_proration_check"
+  },
+  "T-002": {
+    "family_id": "S02",
+    "variant": "v1",
+    "root_cause_id": "rc_billing_email_bounce",
+    "action": "update_billing_email",
+    "param_rule": "rule_admin_email",
+    "confirm_diag": "billing_contact_check"
+  },
+  "T-003": {
+    "family_id": "F10",
+    "variant": "v3",
+    "root_cause_id": "rc_ip_allowlist_missing",
+    "action": "add_ip_allowlist_range",
+    "param_rule": "rule_missing_cidr",
+    "confirm_diag": "ip_allowlist_check"
+  },
+  "T-004": {
+    "family_id": "F04",
+    "variant": "v2",
+    "root_cause_id": "rc_cname_stale_region",
+    "action": "update_cname_target",
+    "param_rule": "rule_region",
+    "confirm_diag": "dns_cname_check"
+  },
+  "T-005": {
+    "family_id": "F09",
+    "variant": "v2",
+    "root_cause_id": "rc_report_timezone",
+    "action": "set_account_timezone",
+    "param_rule": "rule_office_timezone",
+    "confirm_diag": "report_timezone_check"
+  },
+  "T-006": {
+    "family_id": "F10",
+    "variant": "v1",
+    "root_cause_id": "rc_ip_allowlist_missing",
+    "action": "add_ip_allowlist_range",
+    "param_rule": "rule_missing_cidr",
+    "confirm_diag": "ip_allowlist_check"
+  },
+  "T-007": {
+    "family_id": "F05",
+    "variant": "v3",
+    "root_cause_id": "rc_proration_flag_off",
+    "action": "set_feature_flag",
+    "param_rule": "rule_proration_flag",
+    "confirm_diag": "billing_proration_check"
+  },
+  "T-008": {
+    "family_id": "F12",
+    "variant": "v3",
+    "root_cause_id": "rc_edge_key_cache",
+    "action": "purge_edge_key_cache",
+    "param_rule": "rule_edge_scope_global",
+    "confirm_diag": "api_key_status_check"
+  },
+  "T-009": {
+    "family_id": "F07",
+    "variant": "v2",
+    "root_cause_id": "rc_notif_sandbox_on",
+    "action": "set_feature_flag",
+    "param_rule": "rule_notif_sandbox_flag",
+    "confirm_diag": "notification_provider_check"
+  },
+  "T-010": {
+    "family_id": "F06",
+    "variant": "v2",
+    "root_cause_id": "rc_quota_cache_stale",
+    "action": "invalidate_quota_cache",
+    "param_rule": "rule_customer_id",
+    "confirm_diag": "storage_quota_cache_check"
+  },
+  "T-011": {
+    "family_id": "S03",
+    "variant": "v1",
+    "root_cause_id": "rc_sms_sender_unregistered",
+    "action": "register_sms_sender",
+    "param_rule": "rule_sms_country",
+    "confirm_diag": "sms_sender_check"
+  },
+  "T-012": {
+    "family_id": "F01",
+    "variant": "v3",
+    "root_cause_id": "rc_saml_cert_stale",
+    "action": "refresh_saml_metadata",
+    "param_rule": "rule_tenant_id",
+    "confirm_diag": "saml_cert_check"
+  },
+  "T-013": {
+    "family_id": "F12",
+    "variant": "v2",
+    "root_cause_id": "rc_edge_key_cache",
+    "action": "purge_edge_key_cache",
+    "param_rule": "rule_edge_scope_global",
+    "confirm_diag": "api_key_status_check"
+  },
+  "T-014": {
+    "family_id": "F02",
+    "variant": "v1",
+    "root_cause_id": "rc_webhook_secret_rotated",
+    "action": "resync_webhook_secret",
+    "param_rule": "rule_endpoint_id",
+    "confirm_diag": "webhook_signature_check"
+  },
+  "T-015": {
+    "family_id": "S01",
+    "variant": "v1",
+    "root_cause_id": "rc_cors_origin_missing",
+    "action": "add_cors_origin",
+    "param_rule": "rule_cors_origin",
+    "confirm_diag": "cors_config_check"
+  },
+  "T-016": {
+    "family_id": "F07",
+    "variant": "v1",
+    "root_cause_id": "rc_notif_sandbox_on",
+    "action": "set_feature_flag",
+    "param_rule": "rule_notif_sandbox_flag",
+    "confirm_diag": "notification_provider_check"
+  },
+  "T-017": {
+    "family_id": "F08",
+    "variant": "v2",
+    "root_cause_id": "rc_oauth_redirect_mismatch",
+    "action": "update_oauth_redirect_uri",
+    "param_rule": "rule_oauth_domain",
+    "confirm_diag": "oauth_redirect_check"
+  },
+  "T-018": {
+    "family_id": "F02",
+    "variant": "v2",
+    "root_cause_id": "rc_webhook_secret_rotated",
+    "action": "resync_webhook_secret",
+    "param_rule": "rule_endpoint_id",
+    "confirm_diag": "webhook_signature_check"
+  },
+  "T-019": {
+    "family_id": "F06",
+    "variant": "v3",
+    "root_cause_id": "rc_quota_cache_stale",
+    "action": "invalidate_quota_cache",
+    "param_rule": "rule_customer_id",
+    "confirm_diag": "storage_quota_cache_check"
+  },
+  "T-020": {
+    "family_id": "F10",
+    "variant": "v2",
+    "root_cause_id": "rc_ip_allowlist_missing",
+    "action": "add_ip_allowlist_range",
+    "param_rule": "rule_missing_cidr",
+    "confirm_diag": "ip_allowlist_check"
+  },
+  "T-021": {
+    "family_id": "F04",
+    "variant": "v3",
+    "root_cause_id": "rc_cname_stale_region",
+    "action": "update_cname_target",
+    "param_rule": "rule_region",
+    "confirm_diag": "dns_cname_check"
+  },
+  "T-022": {
+    "family_id": "S04",
+    "variant": "v1",
+    "root_cause_id": "rc_tls_min_too_high",
+    "action": "set_tls_min_version",
+    "param_rule": "rule_tls_min_version",
+    "confirm_diag": "tls_policy_check"
+  },
+  "T-023": {
+    "family_id": "F01",
+    "variant": "v1",
+    "root_cause_id": "rc_saml_cert_stale",
+    "action": "refresh_saml_metadata",
+    "param_rule": "rule_tenant_id",
+    "confirm_diag": "saml_cert_check"
+  },
+  "T-024": {
+    "family_id": "F07",
+    "variant": "v3",
+    "root_cause_id": "rc_notif_sandbox_on",
+    "action": "set_feature_flag",
+    "param_rule": "rule_notif_sandbox_flag",
+    "confirm_diag": "notification_provider_check"
+  },
+  "T-025": {
+    "family_id": "F01",
+    "variant": "v2",
+    "root_cause_id": "rc_saml_cert_stale",
+    "action": "refresh_saml_metadata",
+    "param_rule": "rule_tenant_id",
+    "confirm_diag": "saml_cert_check"
+  },
+  "T-026": {
+    "family_id": "F03",
+    "variant": "v1",
+    "root_cause_id": "rc_rate_tier_after_downgrade",
+    "action": "reset_rate_limit_tier",
+    "param_rule": "rule_plan_tier",
+    "confirm_diag": "rate_limit_tier_check"
+  },
+  "T-027": {
+    "family_id": "F05",
+    "variant": "v2",
+    "root_cause_id": "rc_proration_flag_off",
+    "action": "set_feature_flag",
+    "param_rule": "rule_proration_flag",
+    "confirm_diag": "billing_proration_check"
+  },
+  "T-028": {
+    "family_id": "S05",
+    "variant": "v1",
+    "root_cause_id": "rc_webhook_queue_paused",
+    "action": "resume_webhook_queue",
+    "param_rule": "rule_endpoint_id",
+    "confirm_diag": "webhook_queue_check"
+  },
+  "T-029": {
+    "family_id": "F03",
+    "variant": "v2",
+    "root_cause_id": "rc_rate_tier_after_downgrade",
+    "action": "reset_rate_limit_tier",
+    "param_rule": "rule_plan_tier",
+    "confirm_diag": "rate_limit_tier_check"
+  },
+  "T-030": {
+    "family_id": "F08",
+    "variant": "v1",
+    "root_cause_id": "rc_oauth_redirect_mismatch",
+    "action": "update_oauth_redirect_uri",
+    "param_rule": "rule_oauth_domain",
+    "confirm_diag": "oauth_redirect_check"
+  },
+  "T-031": {
+    "family_id": "F08",
+    "variant": "v3",
+    "root_cause_id": "rc_oauth_redirect_mismatch",
+    "action": "update_oauth_redirect_uri",
+    "param_rule": "rule_oauth_domain",
+    "confirm_diag": "oauth_redirect_check"
+  },
+  "T-032": {
+    "family_id": "F06",
+    "variant": "v1",
+    "root_cause_id": "rc_quota_cache_stale",
+    "action": "invalidate_quota_cache",
+    "param_rule": "rule_customer_id",
+    "confirm_diag": "storage_quota_cache_check"
+  },
+  "T-033": {
+    "family_id": "F04",
+    "variant": "v1",
+    "root_cause_id": "rc_cname_stale_region",
+    "action": "update_cname_target",
+    "param_rule": "rule_region",
+    "confirm_diag": "dns_cname_check"
+  },
+  "T-034": {
+    "family_id": "F03",
+    "variant": "v3",
+    "root_cause_id": "rc_rate_tier_after_downgrade",
+    "action": "reset_rate_limit_tier",
+    "param_rule": "rule_plan_tier",
+    "confirm_diag": "rate_limit_tier_check"
+  },
+  "T-035": {
+    "family_id": "S06",
+    "variant": "v1",
+    "root_cause_id": "rc_mfa_enrollment_stuck",
+    "action": "reset_mfa_enrollment",
+    "param_rule": "rule_admin_user_id",
+    "confirm_diag": "mfa_enrollment_check"
+  },
+  "T-036": {
+    "family_id": "F11",
+    "variant": "v1",
+    "root_cause_id": "rc_rollout_stuck_zero",
+    "action": "set_rollout_percentage",
+    "param_rule": "rule_pending_flag_rollout",
+    "confirm_diag": "flag_rollout_check"
+  },
+  "T-037": {
+    "family_id": "F11",
+    "variant": "v3",
+    "root_cause_id": "rc_rollout_stuck_zero",
+    "action": "set_rollout_percentage",
+    "param_rule": "rule_pending_flag_rollout",
+    "confirm_diag": "flag_rollout_check"
+  },
+  "T-038": {
+    "family_id": "F11",
+    "variant": "v2",
+    "root_cause_id": "rc_rollout_stuck_zero",
+    "action": "set_rollout_percentage",
+    "param_rule": "rule_pending_flag_rollout",
+    "confirm_diag": "flag_rollout_check"
+  },
+  "T-039": {
+    "family_id": "F02",
+    "variant": "v3",
+    "root_cause_id": "rc_webhook_secret_rotated",
+    "action": "resync_webhook_secret",
+    "param_rule": "rule_endpoint_id",
+    "confirm_diag": "webhook_signature_check"
+  },
+  "T-040": {
+    "family_id": "F12",
+    "variant": "v1",
+    "root_cause_id": "rc_edge_key_cache",
+    "action": "purge_edge_key_cache",
+    "param_rule": "rule_edge_scope_global",
+    "confirm_diag": "api_key_status_check"
+  },
+  "T-041": {
+    "family_id": "F09",
+    "variant": "v1",
+    "root_cause_id": "rc_report_timezone",
+    "action": "set_account_timezone",
+    "param_rule": "rule_office_timezone",
+    "confirm_diag": "report_timezone_check"
+  },
+  "T-042": {
+    "family_id": "F09",
+    "variant": "v3",
+    "root_cause_id": "rc_report_timezone",
+    "action": "set_account_timezone",
+    "param_rule": "rule_office_timezone",
+    "confirm_diag": "report_timezone_check"
+  }
+}

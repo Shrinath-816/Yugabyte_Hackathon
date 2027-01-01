@@ -1,0 +1,42 @@
+{"ticket_id": "T-001", "subject": "Charged full price after mid-month upgrade", "body": "We upgraded on the 14th and were charged the full month on top of the old plan.", "customer_id": "C001"}
+{"ticket_id": "T-002", "subject": "Not receiving invoices", "body": "No invoice emails for 3 months.", "customer_id": "C002"}
+{"ticket_id": "T-003", "subject": "403 from one network only", "body": "Logins fail only from our second office network.", "customer_id": "C003"}
+{"ticket_id": "T-004", "subject": "Integration can't reach Acme", "body": "Our partner says connections to our API hostname hang since the weekend.", "customer_id": "C004"}
+{"ticket_id": "T-005", "subject": "Numbers don't match", "body": "Report totals differ from our internal counts by the same few hours daily.", "customer_id": "C005"}
+{"ticket_id": "T-006", "subject": "Access denied from new office", "body": "Staff in our new office get 403 \"IP not allowed\"; HQ works.", "customer_id": "C006"}
+{"ticket_id": "T-007", "subject": "No credit for unused days", "body": "We reduced seats mid-cycle and got no credit line.", "customer_id": "C007"}
+{"ticket_id": "T-008", "subject": "Intermittent invalid key errors", "body": "~30% of requests fail with \"invalid api key\" though the key is valid in the console.", "customer_id": "C008"}
+{"ticket_id": "T-009", "subject": "SMS alerts stopped", "body": "Our on-call SMS alerts are not delivered, but the API returns success.", "customer_id": "C009"}
+{"ticket_id": "T-010", "subject": "Can't upload anything", "body": "Every upload returns an error about limits.", "customer_id": "C010"}
+{"ticket_id": "T-011", "subject": "SMS not delivered in one country", "body": "SMS doesn't reach numbers in DE; others work.", "customer_id": "C011"}
+{"ticket_id": "T-012", "subject": "SAML assertion rejected", "body": "Our IdP logs show successful auth, but Acme returns \"invalid response signature\". Started after our quarterly key change.", "customer_id": "C012"}
+{"ticket_id": "T-013", "subject": "SDK auth errors in some regions", "body": "Our mobile app gets 401s in Asia but not in the US.", "customer_id": "C013"}
+{"ticket_id": "T-014", "subject": "Webhook signature verification failing", "body": "Our endpoint rejects all Acme webhooks with HMAC mismatch since Tuesday.", "customer_id": "C014"}
+{"ticket_id": "T-015", "subject": "Browser uploads blocked by CORS", "body": "Uploads from our web app fail with a CORS error.", "customer_id": "C015"}
+{"ticket_id": "T-016", "subject": "Customers not receiving emails", "body": "Password reset emails aren't arriving; the dashboard shows \"sent\".", "customer_id": "C016"}
+{"ticket_id": "T-017", "subject": "Login with Google broken", "body": "Clicking \"Login with Google\" shows an error page.", "customer_id": "C017"}
+{"ticket_id": "T-018", "subject": "Not receiving order events anymore", "body": "Our integration stopped processing events; our server returns 401 to Acme.", "customer_id": "C018"}
+{"ticket_id": "T-019", "subject": "Usage meter not updating", "body": "Storage usage hasn't moved for 2 days despite cleanup.", "customer_id": "C019"}
+{"ticket_id": "T-020", "subject": "Some employees locked out", "body": "Half the team can't log in since Monday; others are fine.", "customer_id": "C020"}
+{"ticket_id": "T-021", "subject": "Custom hostname resolves to old region", "body": "Traceroute shows our hostname still resolving to eu-west-1 endpoints.", "customer_id": "C021"}
+{"ticket_id": "T-022", "subject": "Legacy client cannot connect", "body": "Our on-prem client using TLS 1.2 fails the handshake since last week.", "customer_id": "C022"}
+{"ticket_id": "T-023", "subject": "SSO login loops back to IdP", "body": "Since this morning users are redirected back to our IdP endlessly after entering credentials. We rotated our IdP signing certificate yesterday.", "customer_id": "C023"}
+{"ticket_id": "T-024", "subject": "Notifications only reach test inbox", "body": "Notifications land in a test mailbox we set up during onboarding.", "customer_id": "C024"}
+{"ticket_id": "T-025", "subject": "Nobody can sign in", "body": "Clicking \"Sign in with SSO\" just keeps reloading. Password login is disabled for us. Urgent.", "customer_id": "C025"}
+{"ticket_id": "T-026", "subject": "Getting 429s at low volume", "body": "After moving to Pro we hit 429 Too Many Requests at ~20 req/min, far below the documented limit.", "customer_id": "C026"}
+{"ticket_id": "T-027", "subject": "Invoice looks wrong", "body": "Our latest invoice is much higher than expected; finance is asking.", "customer_id": "C027"}
+{"ticket_id": "T-028", "subject": "Webhooks delayed for hours", "body": "Events arrive hours late; dashboard shows a growing backlog.", "customer_id": "C028"}
+{"ticket_id": "T-029", "subject": "API calls randomly failing", "body": "Our nightly sync fails halfway with \"rate limited\". Only our billing changed.", "customer_id": "C029"}
+{"ticket_id": "T-030", "subject": "redirect_uri_mismatch after domain change", "body": "We moved to app.north-quantum.com; OAuth login fails with redirect_uri_mismatch.", "customer_id": "C030"}
+{"ticket_id": "T-031", "subject": "OAuth callback error", "body": "Users see \"invalid redirect\" when authorizing since we enabled our custom domain.", "customer_id": "C031"}
+{"ticket_id": "T-032", "subject": "Storage full but we deleted files", "body": "We deleted 300 GB yesterday but uploads still fail with \"quota exceeded\".", "customer_id": "C032"}
+{"ticket_id": "T-033", "subject": "API timeouts after region move", "body": "Since migrating to us-east-1, calls to our custom API hostname time out; the default hostname works.", "customer_id": "C033"}
+{"ticket_id": "T-034", "subject": "Throttling after plan change", "body": "Our effective limit seems lower than documented for our plan.", "customer_id": "C034"}
+{"ticket_id": "T-035", "subject": "Admin can't set up MFA", "body": "Our admin is stuck on MFA enrollment; the code never validates.", "customer_id": "C035"}
+{"ticket_id": "T-036", "subject": "New dashboard not visible", "body": "Support enabled the new dashboard two weeks ago but nobody sees it.", "customer_id": "C036"}
+{"ticket_id": "T-037", "subject": "Enabled but not showing", "body": "Settings say new_dashboard is enabled but the UI is the old one.", "customer_id": "C037"}
+{"ticket_id": "T-038", "subject": "Feature missing", "body": "We were promised the new analytics view; it's not in our account.", "customer_id": "C038"}
+{"ticket_id": "T-039", "subject": "Webhooks marked failed in dashboard", "body": "Every delivery attempt fails. We regenerated credentials in settings last week.", "customer_id": "C039"}
+{"ticket_id": "T-040", "subject": "401 with a freshly rotated key", "body": "We rotated our API key and revoked the old one; SDK calls still fail with 401 \"key revoked\".", "customer_id": "C040"}
+{"ticket_id": "T-041", "subject": "Daily report missing last hours", "body": "The daily usage report always ends early in the evening local time.", "customer_id": "C041"}
+{"ticket_id": "T-042", "subject": "Report dates shifted", "body": "Late-evening events appear under the next day.", "customer_id": "C042"}

@@ -1,1 +1,1156 @@
-{}
+{
+  "seed": 20261228,
+  "customers": [
+    {
+      "customer_id": "C001",
+      "company": "Delta Graph",
+      "plan": "enterprise",
+      "previous_plan": "enterprise",
+      "region": "us-east-1",
+      "previous_region": "us-east-1",
+      "tenant_id": "tn_8c53bf",
+      "custom_domain": "app.delta-graph.com",
+      "office_timezone": "America/New_York",
+      "account_timezone": "America/New_York",
+      "office_cidrs": [
+        "203.0.158.0/24",
+        "203.0.21.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.158.0/24",
+        "203.0.21.0/24"
+      ],
+      "webhook_endpoint_id": "we_e665d8",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_8f11e4",
+      "admin_email": "admin@delta-graph.com",
+      "country": "US"
+    },
+    {
+      "customer_id": "C002",
+      "company": "Apex Insights",
+      "plan": "pro",
+      "previous_plan": "pro",
+      "region": "eu-west-1",
+      "previous_region": "eu-west-1",
+      "tenant_id": "tn_70ffb7",
+      "custom_domain": "app.apex-insights.com",
+      "office_timezone": "America/Los_Angeles",
+      "account_timezone": "America/Los_Angeles",
+      "office_cidrs": [
+        "203.0.192.0/24",
+        "203.0.61.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.192.0/24",
+        "203.0.61.0/24"
+      ],
+      "webhook_endpoint_id": "we_4a0b85",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_90ef71",
+      "admin_email": "admin@apex-insights.com",
+      "country": "DE"
+    },
+    {
+      "customer_id": "C003",
+      "company": "Fast Systems",
+      "plan": "pro",
+      "previous_plan": "pro",
+      "region": "eu-west-1",
+      "previous_region": "eu-west-1",
+      "tenant_id": "tn_c477ce",
+      "custom_domain": "app.fast-systems.com",
+      "office_timezone": "Europe/Berlin",
+      "account_timezone": "Europe/Berlin",
+      "office_cidrs": [
+        "203.0.59.0/24",
+        "203.0.125.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.59.0/24"
+      ],
+      "webhook_endpoint_id": "we_4a3dcc",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_d16941",
+      "admin_email": "admin@fast-systems.com",
+      "country": "IN"
+    },
+    {
+      "customer_id": "C004",
+      "company": "Ridge Harbor",
+      "plan": "free",
+      "previous_plan": "free",
+      "region": "eu-west-1",
+      "previous_region": "ap-south-1",
+      "tenant_id": "tn_c4a2b9",
+      "custom_domain": "app.ridge-harbor.com",
+      "office_timezone": "Europe/Berlin",
+      "account_timezone": "Europe/Berlin",
+      "office_cidrs": [
+        "203.0.15.0/24",
+        "203.0.83.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.15.0/24",
+        "203.0.83.0/24"
+      ],
+      "webhook_endpoint_id": "we_771ba5",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_17df21",
+      "admin_email": "admin@ridge-harbor.com",
+      "country": "DE"
+    },
+    {
+      "customer_id": "C005",
+      "company": "Kite Graph",
+      "plan": "enterprise",
+      "previous_plan": "enterprise",
+      "region": "eu-west-1",
+      "previous_region": "eu-west-1",
+      "tenant_id": "tn_0c0524",
+      "custom_domain": "app.kite-graph.com",
+      "office_timezone": "Europe/Berlin",
+      "account_timezone": "UTC",
+      "office_cidrs": [
+        "203.0.128.0/24",
+        "203.0.72.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.128.0/24",
+        "203.0.72.0/24"
+      ],
+      "webhook_endpoint_id": "we_93c55e",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_586210",
+      "admin_email": "admin@kite-graph.com",
+      "country": "DE"
+    },
+    {
+      "customer_id": "C006",
+      "company": "Kite Ops",
+      "plan": "free",
+      "previous_plan": "free",
+      "region": "eu-west-1",
+      "previous_region": "eu-west-1",
+      "tenant_id": "tn_19d38e",
+      "custom_domain": "app.kite-ops.com",
+      "office_timezone": "America/Los_Angeles",
+      "account_timezone": "America/Los_Angeles",
+      "office_cidrs": [
+        "203.0.104.0/24",
+        "203.0.120.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.104.0/24"
+      ],
+      "webhook_endpoint_id": "we_370d97",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_ee1a51",
+      "admin_email": "admin@kite-ops.com",
+      "country": "US"
+    },
+    {
+      "customer_id": "C007",
+      "company": "Iron Retail",
+      "plan": "free",
+      "previous_plan": "free",
+      "region": "eu-west-1",
+      "previous_region": "eu-west-1",
+      "tenant_id": "tn_918da9",
+      "custom_domain": "app.iron-retail.com",
+      "office_timezone": "Australia/Sydney",
+      "account_timezone": "Australia/Sydney",
+      "office_cidrs": [
+        "203.0.44.0/24",
+        "203.0.108.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.44.0/24",
+        "203.0.108.0/24"
+      ],
+      "webhook_endpoint_id": "we_ee6107",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_ba0124",
+      "admin_email": "admin@iron-retail.com",
+      "country": "IN"
+    },
+    {
+      "customer_id": "C008",
+      "company": "Loom Engine",
+      "plan": "enterprise",
+      "previous_plan": "enterprise",
+      "region": "ap-south-1",
+      "previous_region": "ap-south-1",
+      "tenant_id": "tn_4ddab0",
+      "custom_domain": "app.loom-engine.com",
+      "office_timezone": "America/New_York",
+      "account_timezone": "America/New_York",
+      "office_cidrs": [
+        "203.0.227.0/24",
+        "203.0.201.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.227.0/24",
+        "203.0.201.0/24"
+      ],
+      "webhook_endpoint_id": "we_b4884a",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_86ff92",
+      "admin_email": "admin@loom-engine.com",
+      "country": "DE"
+    },
+    {
+      "customer_id": "C009",
+      "company": "Iron Metrics",
+      "plan": "pro",
+      "previous_plan": "pro",
+      "region": "us-east-1",
+      "previous_region": "us-east-1",
+      "tenant_id": "tn_626dab",
+      "custom_domain": "app.iron-metrics.com",
+      "office_timezone": "Asia/Kolkata",
+      "account_timezone": "Asia/Kolkata",
+      "office_cidrs": [
+        "203.0.176.0/24",
+        "203.0.171.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.176.0/24",
+        "203.0.171.0/24"
+      ],
+      "webhook_endpoint_id": "we_150dbf",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_290116",
+      "admin_email": "admin@iron-metrics.com",
+      "country": "DE"
+    },
+    {
+      "customer_id": "C010",
+      "company": "Kite Harbor",
+      "plan": "pro",
+      "previous_plan": "pro",
+      "region": "ap-south-1",
+      "previous_region": "ap-south-1",
+      "tenant_id": "tn_f685d4",
+      "custom_domain": "app.kite-harbor.com",
+      "office_timezone": "Europe/Berlin",
+      "account_timezone": "Europe/Berlin",
+      "office_cidrs": [
+        "203.0.200.0/24",
+        "203.0.186.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.200.0/24",
+        "203.0.186.0/24"
+      ],
+      "webhook_endpoint_id": "we_3552bf",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_fb3f71",
+      "admin_email": "admin@kite-harbor.com",
+      "country": "US"
+    },
+    {
+      "customer_id": "C011",
+      "company": "Jade Retail",
+      "plan": "free",
+      "previous_plan": "free",
+      "region": "us-east-1",
+      "previous_region": "us-east-1",
+      "tenant_id": "tn_1a8dca",
+      "custom_domain": "app.jade-retail.com",
+      "office_timezone": "Asia/Kolkata",
+      "account_timezone": "Asia/Kolkata",
+      "office_cidrs": [
+        "203.0.166.0/24",
+        "203.0.193.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.166.0/24",
+        "203.0.193.0/24"
+      ],
+      "webhook_endpoint_id": "we_347f47",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_6dc801",
+      "admin_email": "admin@jade-retail.com",
+      "country": "DE"
+    },
+    {
+      "customer_id": "C012",
+      "company": "Fast Commerce",
+      "plan": "free",
+      "previous_plan": "free",
+      "region": "ap-south-1",
+      "previous_region": "ap-south-1",
+      "tenant_id": "tn_56f93b",
+      "custom_domain": "app.fast-commerce.com",
+      "office_timezone": "America/Los_Angeles",
+      "account_timezone": "America/Los_Angeles",
+      "office_cidrs": [
+        "203.0.82.0/24",
+        "203.0.77.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.82.0/24",
+        "203.0.77.0/24"
+      ],
+      "webhook_endpoint_id": "we_303226",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_cc7b2f",
+      "admin_email": "admin@fast-commerce.com",
+      "country": "IN"
+    },
+    {
+      "customer_id": "C013",
+      "company": "Iron Pulse",
+      "plan": "pro",
+      "previous_plan": "pro",
+      "region": "us-east-1",
+      "previous_region": "us-east-1",
+      "tenant_id": "tn_6e8b98",
+      "custom_domain": "app.iron-pulse.com",
+      "office_timezone": "Asia/Kolkata",
+      "account_timezone": "Asia/Kolkata",
+      "office_cidrs": [
+        "203.0.20.0/24",
+        "203.0.54.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.20.0/24",
+        "203.0.54.0/24"
+      ],
+      "webhook_endpoint_id": "we_1d2f44",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_dc0356",
+      "admin_email": "admin@iron-pulse.com",
+      "country": "US"
+    },
+    {
+      "customer_id": "C014",
+      "company": "Jade Graph",
+      "plan": "pro",
+      "previous_plan": "pro",
+      "region": "us-east-1",
+      "previous_region": "us-east-1",
+      "tenant_id": "tn_620434",
+      "custom_domain": "app.jade-graph.com",
+      "office_timezone": "America/Los_Angeles",
+      "account_timezone": "America/Los_Angeles",
+      "office_cidrs": [
+        "203.0.42.0/24",
+        "203.0.18.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.42.0/24",
+        "203.0.18.0/24"
+      ],
+      "webhook_endpoint_id": "we_22adb2",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_db9992",
+      "admin_email": "admin@jade-graph.com",
+      "country": "IN"
+    },
+    {
+      "customer_id": "C015",
+      "company": "Ridge Networks",
+      "plan": "pro",
+      "previous_plan": "pro",
+      "region": "ap-south-1",
+      "previous_region": "ap-south-1",
+      "tenant_id": "tn_568951",
+      "custom_domain": "app.ridge-networks.com",
+      "office_timezone": "America/New_York",
+      "account_timezone": "America/New_York",
+      "office_cidrs": [
+        "203.0.188.0/24",
+        "203.0.66.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.188.0/24",
+        "203.0.66.0/24"
+      ],
+      "webhook_endpoint_id": "we_748895",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_c902a4",
+      "admin_email": "admin@ridge-networks.com",
+      "country": "US"
+    },
+    {
+      "customer_id": "C016",
+      "company": "Mesa Stack",
+      "plan": "enterprise",
+      "previous_plan": "enterprise",
+      "region": "eu-west-1",
+      "previous_region": "eu-west-1",
+      "tenant_id": "tn_5eecdc",
+      "custom_domain": "app.mesa-stack.com",
+      "office_timezone": "Australia/Sydney",
+      "account_timezone": "Australia/Sydney",
+      "office_cidrs": [
+        "203.0.235.0/24",
+        "203.0.100.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.235.0/24",
+        "203.0.100.0/24"
+      ],
+      "webhook_endpoint_id": "we_315d15",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_284b93",
+      "admin_email": "admin@mesa-stack.com",
+      "country": "DE"
+    },
+    {
+      "customer_id": "C017",
+      "company": "Quick Engine",
+      "plan": "pro",
+      "previous_plan": "pro",
+      "region": "eu-west-1",
+      "previous_region": "eu-west-1",
+      "tenant_id": "tn_715db4",
+      "custom_domain": "app.quick-engine.com",
+      "office_timezone": "Australia/Sydney",
+      "account_timezone": "Australia/Sydney",
+      "office_cidrs": [
+        "203.0.185.0/24",
+        "203.0.218.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.185.0/24",
+        "203.0.218.0/24"
+      ],
+      "webhook_endpoint_id": "we_3baa5e",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_60fe47",
+      "admin_email": "admin@quick-engine.com",
+      "country": "DE"
+    },
+    {
+      "customer_id": "C018",
+      "company": "Grid Engine",
+      "plan": "enterprise",
+      "previous_plan": "enterprise",
+      "region": "eu-west-1",
+      "previous_region": "eu-west-1",
+      "tenant_id": "tn_4d6948",
+      "custom_domain": "app.grid-engine.com",
+      "office_timezone": "Australia/Sydney",
+      "account_timezone": "Australia/Sydney",
+      "office_cidrs": [
+        "203.0.39.0/24",
+        "203.0.121.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.39.0/24",
+        "203.0.121.0/24"
+      ],
+      "webhook_endpoint_id": "we_ae149c",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_b71de4",
+      "admin_email": "admin@grid-engine.com",
+      "country": "IN"
+    },
+    {
+      "customer_id": "C019",
+      "company": "Kite Commerce",
+      "plan": "pro",
+      "previous_plan": "pro",
+      "region": "eu-west-1",
+      "previous_region": "eu-west-1",
+      "tenant_id": "tn_659711",
+      "custom_domain": "app.kite-commerce.com",
+      "office_timezone": "Asia/Kolkata",
+      "account_timezone": "Asia/Kolkata",
+      "office_cidrs": [
+        "203.0.117.0/24",
+        "203.0.29.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.117.0/24",
+        "203.0.29.0/24"
+      ],
+      "webhook_endpoint_id": "we_703cdc",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_4aed53",
+      "admin_email": "admin@kite-commerce.com",
+      "country": "IN"
+    },
+    {
+      "customer_id": "C020",
+      "company": "Grid Stack",
+      "plan": "pro",
+      "previous_plan": "pro",
+      "region": "ap-south-1",
+      "previous_region": "ap-south-1",
+      "tenant_id": "tn_1d8deb",
+      "custom_domain": "app.grid-stack.com",
+      "office_timezone": "Australia/Sydney",
+      "account_timezone": "Australia/Sydney",
+      "office_cidrs": [
+        "203.0.102.0/24",
+        "203.0.112.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.102.0/24"
+      ],
+      "webhook_endpoint_id": "we_da714b",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_b1babc",
+      "admin_email": "admin@grid-stack.com",
+      "country": "IN"
+    },
+    {
+      "customer_id": "C021",
+      "company": "Bright Analytics",
+      "plan": "free",
+      "previous_plan": "free",
+      "region": "us-east-1",
+      "previous_region": "eu-west-1",
+      "tenant_id": "tn_7a7851",
+      "custom_domain": "app.bright-analytics.com",
+      "office_timezone": "America/Los_Angeles",
+      "account_timezone": "America/Los_Angeles",
+      "office_cidrs": [
+        "203.0.143.0/24",
+        "203.0.179.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.143.0/24",
+        "203.0.179.0/24"
+      ],
+      "webhook_endpoint_id": "we_2934dd",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_c4a0bf",
+      "admin_email": "admin@bright-analytics.com",
+      "country": "IN"
+    },
+    {
+      "customer_id": "C022",
+      "company": "Bright Works",
+      "plan": "free",
+      "previous_plan": "free",
+      "region": "eu-west-1",
+      "previous_region": "eu-west-1",
+      "tenant_id": "tn_f78812",
+      "custom_domain": "app.bright-works.com",
+      "office_timezone": "Asia/Kolkata",
+      "account_timezone": "Asia/Kolkata",
+      "office_cidrs": [
+        "203.0.216.0/24",
+        "203.0.99.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.216.0/24",
+        "203.0.99.0/24"
+      ],
+      "webhook_endpoint_id": "we_38ff93",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_39a47b",
+      "admin_email": "admin@bright-works.com",
+      "country": "DE"
+    },
+    {
+      "customer_id": "C023",
+      "company": "Solar Metrics",
+      "plan": "pro",
+      "previous_plan": "pro",
+      "region": "us-east-1",
+      "previous_region": "us-east-1",
+      "tenant_id": "tn_53bf15",
+      "custom_domain": "app.solar-metrics.com",
+      "office_timezone": "Australia/Sydney",
+      "account_timezone": "Australia/Sydney",
+      "office_cidrs": [
+        "203.0.88.0/24",
+        "203.0.114.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.88.0/24",
+        "203.0.114.0/24"
+      ],
+      "webhook_endpoint_id": "we_f4c587",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_a9d4b5",
+      "admin_email": "admin@solar-metrics.com",
+      "country": "US"
+    },
+    {
+      "customer_id": "C024",
+      "company": "Orbit Networks",
+      "plan": "enterprise",
+      "previous_plan": "enterprise",
+      "region": "ap-south-1",
+      "previous_region": "ap-south-1",
+      "tenant_id": "tn_992211",
+      "custom_domain": "app.orbit-networks.com",
+      "office_timezone": "America/New_York",
+      "account_timezone": "America/New_York",
+      "office_cidrs": [
+        "203.0.43.0/24",
+        "203.0.105.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.43.0/24",
+        "203.0.105.0/24"
+      ],
+      "webhook_endpoint_id": "we_22944c",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_3859c9",
+      "admin_email": "admin@orbit-networks.com",
+      "country": "IN"
+    },
+    {
+      "customer_id": "C025",
+      "company": "Peak Ops",
+      "plan": "enterprise",
+      "previous_plan": "enterprise",
+      "region": "us-east-1",
+      "previous_region": "us-east-1",
+      "tenant_id": "tn_43695f",
+      "custom_domain": "app.peak-ops.com",
+      "office_timezone": "Europe/Berlin",
+      "account_timezone": "Europe/Berlin",
+      "office_cidrs": [
+        "203.0.162.0/24",
+        "203.0.214.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.162.0/24",
+        "203.0.214.0/24"
+      ],
+      "webhook_endpoint_id": "we_d56815",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_635693",
+      "admin_email": "admin@peak-ops.com",
+      "country": "IN"
+    },
+    {
+      "customer_id": "C026",
+      "company": "Peak Labs",
+      "plan": "pro",
+      "previous_plan": "enterprise",
+      "region": "ap-south-1",
+      "previous_region": "ap-south-1",
+      "tenant_id": "tn_649748",
+      "custom_domain": "app.peak-labs.com",
+      "office_timezone": "America/New_York",
+      "account_timezone": "America/New_York",
+      "office_cidrs": [
+        "203.0.25.0/24",
+        "203.0.221.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.25.0/24",
+        "203.0.221.0/24"
+      ],
+      "webhook_endpoint_id": "we_e3a2dd",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_be71be",
+      "admin_email": "admin@peak-labs.com",
+      "country": "DE"
+    },
+    {
+      "customer_id": "C027",
+      "company": "Grid Junction",
+      "plan": "enterprise",
+      "previous_plan": "enterprise",
+      "region": "ap-south-1",
+      "previous_region": "ap-south-1",
+      "tenant_id": "tn_1c52ed",
+      "custom_domain": "app.grid-junction.com",
+      "office_timezone": "America/Los_Angeles",
+      "account_timezone": "America/Los_Angeles",
+      "office_cidrs": [
+        "203.0.85.0/24",
+        "203.0.208.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.85.0/24",
+        "203.0.208.0/24"
+      ],
+      "webhook_endpoint_id": "we_561a0c",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_bdfc79",
+      "admin_email": "admin@grid-junction.com",
+      "country": "US"
+    },
+    {
+      "customer_id": "C028",
+      "company": "Ridge Junction",
+      "plan": "enterprise",
+      "previous_plan": "enterprise",
+      "region": "us-east-1",
+      "previous_region": "us-east-1",
+      "tenant_id": "tn_5de7c7",
+      "custom_domain": "app.ridge-junction.com",
+      "office_timezone": "Asia/Kolkata",
+      "account_timezone": "Asia/Kolkata",
+      "office_cidrs": [
+        "203.0.174.0/24",
+        "203.0.197.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.174.0/24",
+        "203.0.197.0/24"
+      ],
+      "webhook_endpoint_id": "we_f49713",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_467c14",
+      "admin_email": "admin@ridge-junction.com",
+      "country": "US"
+    },
+    {
+      "customer_id": "C029",
+      "company": "Hyper Graph",
+      "plan": "pro",
+      "previous_plan": "enterprise",
+      "region": "us-east-1",
+      "previous_region": "us-east-1",
+      "tenant_id": "tn_1d3fc9",
+      "custom_domain": "app.hyper-graph.com",
+      "office_timezone": "America/New_York",
+      "account_timezone": "America/New_York",
+      "office_cidrs": [
+        "203.0.110.0/24",
+        "203.0.118.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.110.0/24",
+        "203.0.118.0/24"
+      ],
+      "webhook_endpoint_id": "we_f431c6",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_6574c4",
+      "admin_email": "admin@hyper-graph.com",
+      "country": "US"
+    },
+    {
+      "customer_id": "C030",
+      "company": "North Quantum",
+      "plan": "free",
+      "previous_plan": "free",
+      "region": "us-east-1",
+      "previous_region": "us-east-1",
+      "tenant_id": "tn_4b9dc4",
+      "custom_domain": "app.north-quantum.com",
+      "office_timezone": "America/New_York",
+      "account_timezone": "America/New_York",
+      "office_cidrs": [
+        "203.0.148.0/24",
+        "203.0.22.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.148.0/24",
+        "203.0.22.0/24"
+      ],
+      "webhook_endpoint_id": "we_bee314",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_41e75e",
+      "admin_email": "admin@north-quantum.com",
+      "country": "DE"
+    },
+    {
+      "customer_id": "C031",
+      "company": "Bright Networks",
+      "plan": "free",
+      "previous_plan": "free",
+      "region": "us-east-1",
+      "previous_region": "us-east-1",
+      "tenant_id": "tn_86f459",
+      "custom_domain": "app.bright-networks.com",
+      "office_timezone": "Asia/Kolkata",
+      "account_timezone": "Asia/Kolkata",
+      "office_cidrs": [
+        "203.0.239.0/24",
+        "203.0.233.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.239.0/24",
+        "203.0.233.0/24"
+      ],
+      "webhook_endpoint_id": "we_5fee07",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_a89d10",
+      "admin_email": "admin@bright-networks.com",
+      "country": "US"
+    },
+    {
+      "customer_id": "C032",
+      "company": "Apex Data",
+      "plan": "free",
+      "previous_plan": "free",
+      "region": "us-east-1",
+      "previous_region": "us-east-1",
+      "tenant_id": "tn_69972e",
+      "custom_domain": "app.apex-data.com",
+      "office_timezone": "Australia/Sydney",
+      "account_timezone": "Australia/Sydney",
+      "office_cidrs": [
+        "203.0.40.0/24",
+        "203.0.177.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.40.0/24",
+        "203.0.177.0/24"
+      ],
+      "webhook_endpoint_id": "we_7cfcce",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_ce6b1b",
+      "admin_email": "admin@apex-data.com",
+      "country": "IN"
+    },
+    {
+      "customer_id": "C033",
+      "company": "Kite Labs",
+      "plan": "free",
+      "previous_plan": "free",
+      "region": "us-east-1",
+      "previous_region": "ap-south-1",
+      "tenant_id": "tn_589acd",
+      "custom_domain": "app.kite-labs.com",
+      "office_timezone": "Europe/Berlin",
+      "account_timezone": "Europe/Berlin",
+      "office_cidrs": [
+        "203.0.217.0/24",
+        "203.0.24.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.217.0/24",
+        "203.0.24.0/24"
+      ],
+      "webhook_endpoint_id": "we_64f189",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_0e94eb",
+      "admin_email": "admin@kite-labs.com",
+      "country": "US"
+    },
+    {
+      "customer_id": "C034",
+      "company": "Quick Commerce",
+      "plan": "pro",
+      "previous_plan": "enterprise",
+      "region": "us-east-1",
+      "previous_region": "us-east-1",
+      "tenant_id": "tn_4dd321",
+      "custom_domain": "app.quick-commerce.com",
+      "office_timezone": "Australia/Sydney",
+      "account_timezone": "Australia/Sydney",
+      "office_cidrs": [
+        "203.0.58.0/24",
+        "203.0.202.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.58.0/24",
+        "203.0.202.0/24"
+      ],
+      "webhook_endpoint_id": "we_725970",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_2ad4ba",
+      "admin_email": "admin@quick-commerce.com",
+      "country": "DE"
+    },
+    {
+      "customer_id": "C035",
+      "company": "Terra Retail",
+      "plan": "enterprise",
+      "previous_plan": "enterprise",
+      "region": "eu-west-1",
+      "previous_region": "eu-west-1",
+      "tenant_id": "tn_4504bd",
+      "custom_domain": "app.terra-retail.com",
+      "office_timezone": "Asia/Kolkata",
+      "account_timezone": "Asia/Kolkata",
+      "office_cidrs": [
+        "203.0.203.0/24",
+        "203.0.23.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.203.0/24",
+        "203.0.23.0/24"
+      ],
+      "webhook_endpoint_id": "we_3561a0",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_9f1c38",
+      "admin_email": "admin@terra-retail.com",
+      "country": "US"
+    },
+    {
+      "customer_id": "C036",
+      "company": "Jade Works",
+      "plan": "pro",
+      "previous_plan": "pro",
+      "region": "ap-south-1",
+      "previous_region": "ap-south-1",
+      "tenant_id": "tn_6a9909",
+      "custom_domain": "app.jade-works.com",
+      "office_timezone": "Asia/Kolkata",
+      "account_timezone": "Asia/Kolkata",
+      "office_cidrs": [
+        "203.0.78.0/24",
+        "203.0.122.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.78.0/24",
+        "203.0.122.0/24"
+      ],
+      "webhook_endpoint_id": "we_a8f8f2",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_da1c5d",
+      "admin_email": "admin@jade-works.com",
+      "country": "DE"
+    },
+    {
+      "customer_id": "C037",
+      "company": "Terra Metrics",
+      "plan": "free",
+      "previous_plan": "free",
+      "region": "us-east-1",
+      "previous_region": "us-east-1",
+      "tenant_id": "tn_fc536f",
+      "custom_domain": "app.terra-metrics.com",
+      "office_timezone": "America/Los_Angeles",
+      "account_timezone": "America/Los_Angeles",
+      "office_cidrs": [
+        "203.0.90.0/24",
+        "203.0.119.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.90.0/24",
+        "203.0.119.0/24"
+      ],
+      "webhook_endpoint_id": "we_6ecf55",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_282e4b",
+      "admin_email": "admin@terra-metrics.com",
+      "country": "DE"
+    },
+    {
+      "customer_id": "C038",
+      "company": "Fast Stack",
+      "plan": "enterprise",
+      "previous_plan": "enterprise",
+      "region": "eu-west-1",
+      "previous_region": "eu-west-1",
+      "tenant_id": "tn_20da67",
+      "custom_domain": "app.fast-stack.com",
+      "office_timezone": "America/New_York",
+      "account_timezone": "America/New_York",
+      "office_cidrs": [
+        "203.0.32.0/24",
+        "203.0.140.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.32.0/24",
+        "203.0.140.0/24"
+      ],
+      "webhook_endpoint_id": "we_898cfb",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_b500b1",
+      "admin_email": "admin@fast-stack.com",
+      "country": "DE"
+    },
+    {
+      "customer_id": "C039",
+      "company": "Ever Graph",
+      "plan": "enterprise",
+      "previous_plan": "enterprise",
+      "region": "ap-south-1",
+      "previous_region": "ap-south-1",
+      "tenant_id": "tn_28ad96",
+      "custom_domain": "app.ever-graph.com",
+      "office_timezone": "America/New_York",
+      "account_timezone": "America/New_York",
+      "office_cidrs": [
+        "203.0.69.0/24",
+        "203.0.194.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.69.0/24",
+        "203.0.194.0/24"
+      ],
+      "webhook_endpoint_id": "we_a88594",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_167091",
+      "admin_email": "admin@ever-graph.com",
+      "country": "IN"
+    },
+    {
+      "customer_id": "C040",
+      "company": "Delta Ops",
+      "plan": "free",
+      "previous_plan": "free",
+      "region": "eu-west-1",
+      "previous_region": "eu-west-1",
+      "tenant_id": "tn_79bdc4",
+      "custom_domain": "app.delta-ops.com",
+      "office_timezone": "America/New_York",
+      "account_timezone": "America/New_York",
+      "office_cidrs": [
+        "203.0.154.0/24",
+        "203.0.149.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.154.0/24",
+        "203.0.149.0/24"
+      ],
+      "webhook_endpoint_id": "we_005f68",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_f1220d",
+      "admin_email": "admin@delta-ops.com",
+      "country": "US"
+    },
+    {
+      "customer_id": "C041",
+      "company": "Grid Forge",
+      "plan": "pro",
+      "previous_plan": "pro",
+      "region": "us-east-1",
+      "previous_region": "us-east-1",
+      "tenant_id": "tn_98efd9",
+      "custom_domain": "app.grid-forge.com",
+      "office_timezone": "America/New_York",
+      "account_timezone": "UTC",
+      "office_cidrs": [
+        "203.0.10.0/24",
+        "203.0.207.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.10.0/24",
+        "203.0.207.0/24"
+      ],
+      "webhook_endpoint_id": "we_71bf0a",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_da203e",
+      "admin_email": "admin@grid-forge.com",
+      "country": "US"
+    },
+    {
+      "customer_id": "C042",
+      "company": "Terra Forge",
+      "plan": "enterprise",
+      "previous_plan": "enterprise",
+      "region": "us-east-1",
+      "previous_region": "us-east-1",
+      "tenant_id": "tn_d352ab",
+      "custom_domain": "app.terra-forge.com",
+      "office_timezone": "America/New_York",
+      "account_timezone": "UTC",
+      "office_cidrs": [
+        "203.0.190.0/24",
+        "203.0.168.0/24"
+      ],
+      "ip_allowlist": [
+        "203.0.190.0/24",
+        "203.0.168.0/24"
+      ],
+      "webhook_endpoint_id": "we_a34436",
+      "pending_flag": "new_dashboard",
+      "admin_user_id": "u_d23296",
+      "admin_email": "admin@terra-forge.com",
+      "country": "IN"
+    }
+  ],
+  "noise_pool": [
+    "auth INFO session token validated latency_ms=12",
+    "auth INFO sso metadata refresh scheduler idle next_run=6h",
+    "auth WARN passwordless link delayed queue_depth=3",
+    "auth INFO oauth token exchange succeeded provider=google",
+    "auth INFO mfa challenge sent method=totp",
+    "auth WARN jwt clock skew detected skew_ms=180",
+    "auth INFO scim directory sync completed added=0 updated=2",
+    "auth INFO api session cache hit_ratio=0.94",
+    "auth WARN repeated login attempt throttled retries=2",
+    "auth INFO certificate store healthcheck status=ok days_left=80",
+    "api-gateway INFO ingress route table reloaded version=412",
+    "api-gateway INFO upstream pool latency_p95=48ms",
+    "api-gateway WARN slow downstream response latency_ms=610",
+    "api-gateway INFO edge pop healthcheck pop=iad1 status=healthy",
+    "api-gateway INFO edge pop healthcheck pop=fra1 status=healthy",
+    "api-gateway INFO tls session ticket rotated",
+    "api-gateway WARN client keepalive closed early",
+    "api-gateway INFO request compression ratio=3.1",
+    "api-gateway INFO waf rule bundle synced revision=89",
+    "api-gateway WARN transient 502 retried once upstream=reports",
+    "billing INFO invoice PDF worker heartbeat ok",
+    "billing INFO payment gateway webhook acknowledged status=200",
+    "billing WARN retry scheduled for card verification timeout",
+    "billing INFO seat count snapshot completed",
+    "billing INFO tax calculation cache warmed",
+    "billing INFO monthly ledger reconciliation completed diff=0",
+    "billing WARN minor currency rounding variance=0.01",
+    "billing INFO subscription renewal reminder queued",
+    "billing INFO discount coupon cache refreshed",
+    "billing INFO billing portal session started",
+    "storage INFO multipart upload cleanup deleted_parts=14",
+    "storage WARN object replication lag_s=2",
+    "storage INFO lifecycle archive scan completed objects=1204",
+    "storage INFO checksum audit passed sampled=250",
+    "storage INFO cdn origin shield hit_ratio=0.88",
+    "storage WARN slow metadata listing prefix=exports/",
+    "storage INFO bucket policy cache synced",
+    "storage INFO object tiering job finished bytes=4.2GB",
+    "storage INFO thumbnail worker queue depth=1",
+    "storage WARN temporary write retry succeeded attempt=2",
+    "notifications INFO email smtp relay pool healthy active=6",
+    "notifications WARN push provider latency_p95=320ms",
+    "notifications INFO template bundle cache refreshed",
+    "notifications INFO digest batch dispatched count=48",
+    "notifications WARN sms carrier status poll delayed",
+    "notifications INFO bounce suppression list synced",
+    "notifications INFO delivery metrics flushed interval=60s",
+    "notifications WARN transient socket reset on secondary relay",
+    "notifications INFO webhook callback for bounce processed",
+    "notifications INFO sender reputation score=98",
+    "webhooks INFO outbound dispatcher heartbeat ok",
+    "webhooks WARN endpoint response latency_ms=490",
+    "webhooks INFO dead-letter compaction completed purged=0",
+    "webhooks INFO retry backoff worker idle",
+    "webhooks INFO event schema registry synced version=19",
+    "reports INFO scheduled export batch finished duration_s=11",
+    "reports WARN warehouse query spill_mb=12",
+    "reports INFO rollup cache hit_ratio=0.91",
+    "flags INFO sdk polling interval=30s clients=42",
+    "flags INFO flag definition snapshot published revision=305"
+  ],
+  "global_deploys": [
+    {
+      "ts": "2026-12-27T09:15:00Z",
+      "service": "api-gateway",
+      "description": "ingress proxy v4.8.2 rolled out"
+    },
+    {
+      "ts": "2026-12-27T11:40:00Z",
+      "service": "auth",
+      "description": "session token parser optimization v2.1"
+    },
+    {
+      "ts": "2026-12-27T14:05:00Z",
+      "service": "billing",
+      "description": "invoice PDF font update v1.9"
+    },
+    {
+      "ts": "2026-12-27T16:30:00Z",
+      "service": "storage",
+      "description": "multipart upload retry tuning v3.4"
+    },
+    {
+      "ts": "2026-12-27T19:00:00Z",
+      "service": "notifications",
+      "description": "email template engine bump v2.7"
+    },
+    {
+      "ts": "2026-12-28T06:20:00Z",
+      "service": "webhooks",
+      "description": "dispatcher connection pool resize v5.0"
+    },
+    {
+      "ts": "2026-12-28T08:10:00Z",
+      "service": "reports",
+      "description": "daily rollup query planner update v1.4"
+    },
+    {
+      "ts": "2026-12-28T10:00:00Z",
+      "service": "flags",
+      "description": "sdk polling jitter adjustment v2.0"
+    }
+  ]
+}
