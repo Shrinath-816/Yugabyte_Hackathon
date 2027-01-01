@@ -24,15 +24,15 @@ class Settings(BaseSettings):
     EVAL_RESULTS_DATAPACK_ID: str = ""
     SHARING_MODE: Literal["implicit", "auto_promote"] = "implicit"
     MEMORY_VISIBILITY_DELAY_S: int = 5
-    ANTHROPIC_API_KEY: str = ""
-    MODEL_REASONING: str = "claude-sonnet-5-6"
-    MODEL_FAST: str = "claude-haiku-5-5"
+    GEMINI_API_KEY: str = ""
+    MODEL_REASONING: str = "gemini-3.8-flash"
+    MODEL_FAST: str = "gemini-2.5-flash"
     EFFORT_REASONING: str = "medium"
     EFFORT_FAST: str = "low"
     PRICES_JSON: dict[str, tuple[float, float]] = Field(
         default_factory=lambda: {
-            "claude-sonnet-5-6": (2.0, 10.0),
-            "claude-haiku-5-5": (0.1, 0.5),
+            "gemini-3.8-flash": (1.5, 7.5),
+            "gemini-2.5-flash": (0.3, 2.5),
         }
     )
     DATA_DIR: Path = Path("../data")

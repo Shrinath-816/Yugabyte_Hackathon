@@ -1,8 +1,8 @@
-"""Unit tests for the deterministic LLMProvider.tool_loop state machine (P2.4)."""
+"""Unit tests for the deterministic Gemini LLMProvider.tool_loop state machine (P2.4)."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from pydantic import BaseModel
@@ -21,67 +21,79 @@ class _Answer(BaseModel):
 
 
 @dataclass
-class _Usage:
-    input_tokens: int = 10
-    output_tokens: int = 5
-    cache_read_input_tokens: int = 0
-    cache_creation_input_tokens: int = 0
+class _UsageMetadata:
+    prompt_token_count: int = 10
+    cached_content_token_count: int = 0
+    candidates_token_count: int = 5
+    thoughts_token_count: int = 0
 
 
 @dataclass
-class _ToolUseBlock:
-    id: str
+class _FakeFunctionCall:
     name: str
-    input: dict[str, Any]
-    type: str = "tool_use"
+    args: dict[str, Any]
+    id: str | None = None
 
 
 @dataclass
-class _TextBlock:
-    text: str
-    type: str = "text"
+class _FakePart:
+    text: str | None = None
+    function_call: _FakeFunctionCall | None = None
 
 
 @dataclass
-class _Resp:
-    stop_reason: str
-    content: list[Any]
-    parsed_output: Any = None
-    usage: _Usage | None = None
+class _FakeContent:
+    role: str
+    parts: list[_FakePart] = field(default_factory=list)
+
+
+@dataclass
+class _FakeCandidate:
+    finish_reason: str
+    content: _FakeContent | None = None
+
+
+@dataclass
+class _FakeResp:
+    candidates: list[_FakeCandidate]
+    parsed: Any = None
+    text: str | None = None
+    usage_metadata: _UsageMetadata | None = None
+    prompt_feedback: Any = None
 
     def __post_init__(self) -> None:
-        if self.usage is None:
-            self.usage = _Usage()
+        if self.usage_metadata is None:
+            self.usage_metadata = _UsageMetadata()
 
 
-class _FakeMessages:
-    def __init__(self, create_script: list[_Resp], parse_script: list[_Resp]) -> None:
-        self.create_script = list(create_script)
-        self.parse_script = list(parse_script)
-        self.requests: list[tuple[str, list[dict[str, Any]]]] = []
+class _FakeAsyncModels:
+    def __init__(self, script: list[_FakeResp]) -> None:
+        self.script = list(script)
+        self.requests: list[tuple[bool, list[Any]]] = []
 
-    async def create(self, **kwargs: Any) -> _Resp:
-        # Snapshot messages before caller mutates list later
-        self.requests.append(("create", [dict(m) for m in kwargs["messages"]]))
-        return self.create_script.pop(0)
+    async def generate_content(self, *, model: str, contents: list[Any], config: Any) -> _FakeResp:
+        is_parse = getattr(config, "response_schema", None) is not None
+        self.requests.append((is_parse, list(contents)))
+        return self.script.pop(0)
 
-    async def parse(self, **kwargs: Any) -> _Resp:
-        self.requests.append(("parse", [dict(m) for m in kwargs["messages"]]))
-        return self.parse_script.pop(0)
+
+class _FakeAio:
+    def __init__(self, script: list[_FakeResp]) -> None:
+        self.models = _FakeAsyncModels(script)
 
 
 class _FakeClient:
-    def __init__(self, create_script: list[_Resp], parse_script: list[_Resp]) -> None:
-        self.messages = _FakeMessages(create_script, parse_script)
+    def __init__(self, script: list[_FakeResp]) -> None:
+        self.aio = _FakeAio(script)
 
 
-def _make_provider(create_script: list[_Resp], parse_script: list[_Resp]) -> tuple[LLMProvider, _FakeClient, list[LLMCall]]:
+def _make_provider(script: list[_FakeResp]) -> tuple[LLMProvider, _FakeClient, list[LLMCall]]:
     usage_calls: list[LLMCall] = []
 
     async def on_usage(call: LLMCall) -> None:
         usage_calls.append(call)
 
-    client = _FakeClient(create_script, parse_script)
+    client = _FakeClient(script)
     provider = LLMProvider(get_settings(), on_usage, client=client)
     return provider, client, usage_calls
 
@@ -98,22 +110,33 @@ def _echo_tool(fn=None) -> ToolSpec:
     )
 
 
+def _fc_resp(calls: list[tuple[str, str, dict[str, Any]]], finish_reason: str = "STOP") -> _FakeResp:
+    parts = [_FakePart(function_call=_FakeFunctionCall(id=cid, name=name, args=args)) for cid, name, args in calls]
+    return _FakeResp(candidates=[_FakeCandidate(finish_reason=finish_reason, content=_FakeContent(role="model", parts=parts))])
+
+
+def _text_resp(text: str, finish_reason: str = "STOP") -> _FakeResp:
+    return _FakeResp(candidates=[_FakeCandidate(finish_reason=finish_reason, content=_FakeContent(role="model", parts=[_FakePart(text=text)]))])
+
+
+def _parse_resp(value: str | None, finish_reason: str = "STOP") -> _FakeResp:
+    parsed = _Answer(value=value) if value is not None else None
+    return _FakeResp(
+        candidates=[_FakeCandidate(finish_reason=finish_reason, content=_FakeContent(role="model", parts=[]))],
+        parsed=parsed,
+    )
+
+
 async def test_1_two_tool_uses_budget_one() -> None:
     provider, client, _ = _make_provider(
-        create_script=[
-            _Resp(
-                stop_reason="tool_use",
-                content=[
-                    _ToolUseBlock(id="tu1", name="echo", input={"text": "first"}),
-                    _ToolUseBlock(id="tu2", name="echo", input={"text": "second"}),
-                ],
-            )
-        ],
-        parse_script=[_Resp(stop_reason="end_turn", content=[], parsed_output=_Answer(value="ok"))],
+        [
+            _fc_resp([("tu1", "echo", {"text": "first"}), ("tu2", "echo", {"text": "second"})]),
+            _parse_resp("ok"),
+        ]
     )
     ans, recs = await provider.tool_loop(
         agent="investigator",
-        model="claude-sonnet-5-6",
+        model="gemini-3.8-flash",
         effort="medium",
         system="sys",
         user="go",
@@ -127,7 +150,7 @@ async def test_1_two_tool_uses_budget_one() -> None:
     assert recs[0]["is_error"] is False
     assert recs[1]["is_error"] is True
     assert "budget" in recs[1]["output"].lower()
-    assert len(client.messages.requests) == 2  # 1 create + 1 parse
+    assert [is_parse for is_parse, _ in client.aio.models.requests] == [False, True]
 
 
 async def test_2_tool_raises_counts_toward_budget() -> None:
@@ -135,14 +158,14 @@ async def test_2_tool_raises_counts_toward_budget() -> None:
         raise RuntimeError("kaboom")
 
     provider, client, _ = _make_provider(
-        create_script=[
-            _Resp(stop_reason="tool_use", content=[_ToolUseBlock(id="tu1", name="echo", input={"text": "x"})]),
-        ],
-        parse_script=[_Resp(stop_reason="end_turn", content=[], parsed_output=_Answer(value="done"))],
+        [
+            _fc_resp([("tu1", "echo", {"text": "x"})]),
+            _parse_resp("done"),
+        ]
     )
     ans, recs = await provider.tool_loop(
         agent="investigator",
-        model="claude-sonnet-5-6",
+        model="gemini-3.8-flash",
         effort="medium",
         system="sys",
         user="go",
@@ -155,21 +178,20 @@ async def test_2_tool_raises_counts_toward_budget() -> None:
     assert len(recs) == 1
     assert recs[0]["is_error"] is True
     assert "Tool error" in recs[0]["output"]
-    # Budget exhausted -> went straight to FINAL parse
-    assert [kind for kind, _ in client.messages.requests] == ["create", "parse"]
+    assert [is_parse for is_parse, _ in client.aio.models.requests] == [False, True]
 
 
 async def test_3_invalid_args() -> None:
     provider, _, _ = _make_provider(
-        create_script=[
-            _Resp(stop_reason="tool_use", content=[_ToolUseBlock(id="tu1", name="echo", input={"wrong": 123})]),
-            _Resp(stop_reason="end_turn", content=[_TextBlock(text="stopping")]),
-        ],
-        parse_script=[_Resp(stop_reason="end_turn", content=[], parsed_output=_Answer(value="recovered"))],
+        [
+            _fc_resp([("tu1", "echo", {"wrong": 123})]),
+            _text_resp("stopping"),
+            _parse_resp("recovered"),
+        ]
     )
     ans, recs = await provider.tool_loop(
         agent="investigator",
-        model="claude-sonnet-5-6",
+        model="gemini-3.8-flash",
         effort="medium",
         system="sys",
         user="go",
@@ -185,15 +207,15 @@ async def test_3_invalid_args() -> None:
 
 async def test_4_unknown_tool_no_budget_used() -> None:
     provider, client, _ = _make_provider(
-        create_script=[
-            _Resp(stop_reason="tool_use", content=[_ToolUseBlock(id="tu1", name="mystery", input={})]),
-            _Resp(stop_reason="tool_use", content=[_ToolUseBlock(id="tu2", name="echo", input={"text": "hi"})]),
-        ],
-        parse_script=[_Resp(stop_reason="end_turn", content=[], parsed_output=_Answer(value="ok"))],
+        [
+            _fc_resp([("tu1", "mystery", {})]),
+            _fc_resp([("tu2", "echo", {"text": "hi"})]),
+            _parse_resp("ok"),
+        ]
     )
     ans, recs = await provider.tool_loop(
         agent="investigator",
-        model="claude-sonnet-5-6",
+        model="gemini-3.8-flash",
         effort="medium",
         system="sys",
         user="go",
@@ -206,19 +228,19 @@ async def test_4_unknown_tool_no_budget_used() -> None:
     assert recs[0]["is_error"] is True
     assert "Unknown tool" in recs[0]["output"]
     assert recs[1]["is_error"] is False
-    assert [kind for kind, _ in client.messages.requests] == ["create", "create", "parse"]
+    assert [is_parse for is_parse, _ in client.aio.models.requests] == [False, False, True]
 
 
 async def test_5_max_tokens_with_tool_use_truncates_and_goes_final() -> None:
     provider, client, _ = _make_provider(
-        create_script=[
-            _Resp(stop_reason="max_tokens", content=[_ToolUseBlock(id="tu1", name="echo", input={"text": "cut"})]),
-        ],
-        parse_script=[_Resp(stop_reason="end_turn", content=[], parsed_output=_Answer(value="final"))],
+        [
+            _fc_resp([("tu1", "echo", {"text": "cut"})], finish_reason="MAX_TOKENS"),
+            _parse_resp("final"),
+        ]
     )
     ans, recs = await provider.tool_loop(
         agent="investigator",
-        model="claude-sonnet-5-6",
+        model="gemini-3.8-flash",
         effort="medium",
         system="sys",
         user="go",
@@ -230,18 +252,17 @@ async def test_5_max_tokens_with_tool_use_truncates_and_goes_final() -> None:
     assert ans.value == "final"
     assert recs[0]["is_error"] is True
     assert "Truncated" in recs[0]["output"]
-    assert [kind for kind, _ in client.messages.requests] == ["create", "parse"]
+    assert [is_parse for is_parse, _ in client.aio.models.requests] == [False, True]
 
 
 async def test_6_refusal_mid_loop() -> None:
     provider, _, _ = _make_provider(
-        create_script=[_Resp(stop_reason="refusal", content=[])],
-        parse_script=[],
+        [_FakeResp(candidates=[_FakeCandidate(finish_reason="SAFETY", content=_FakeContent(role="model"))])]
     )
     with pytest.raises(LLMRefusal):
         await provider.tool_loop(
             agent="investigator",
-            model="claude-sonnet-5-6",
+            model="gemini-3.8-flash",
             effort="medium",
             system="sys",
             user="go",
@@ -253,18 +274,17 @@ async def test_6_refusal_mid_loop() -> None:
 
 
 async def test_7_final_schema_retry_and_failure() -> None:
-    # Fail twice -> LLMSchemaError
     provider1, _, _ = _make_provider(
-        create_script=[_Resp(stop_reason="end_turn", content=[_TextBlock(text="done")])],
-        parse_script=[
-            _Resp(stop_reason="schema_enforcement_failed", content=[], parsed_output=None),
-            _Resp(stop_reason="schema_enforcement_failed", content=[], parsed_output=None),
-        ],
+        [
+            _text_resp("done"),
+            _parse_resp(None, finish_reason="STOP"),
+            _parse_resp(None, finish_reason="STOP"),
+        ]
     )
     with pytest.raises(LLMSchemaError):
         await provider1.tool_loop(
             agent="investigator",
-            model="claude-sonnet-5-6",
+            model="gemini-3.8-flash",
             effort="medium",
             system="sys",
             user="go",
@@ -274,17 +294,16 @@ async def test_7_final_schema_retry_and_failure() -> None:
             final_instruction="finish",
         )
 
-    # Fail once then succeed -> returns parsed answer
     provider2, _, _ = _make_provider(
-        create_script=[_Resp(stop_reason="end_turn", content=[_TextBlock(text="done")])],
-        parse_script=[
-            _Resp(stop_reason="schema_enforcement_failed", content=[], parsed_output=None),
-            _Resp(stop_reason="end_turn", content=[], parsed_output=_Answer(value="retry-ok")),
-        ],
+        [
+            _text_resp("done"),
+            _parse_resp(None, finish_reason="STOP"),
+            _parse_resp("retry-ok", finish_reason="STOP"),
+        ]
     )
     ans, _ = await provider2.tool_loop(
         agent="investigator",
-        model="claude-sonnet-5-6",
+        model="gemini-3.8-flash",
         effort="medium",
         system="sys",
         user="go",
@@ -297,19 +316,17 @@ async def test_7_final_schema_retry_and_failure() -> None:
 
 
 async def test_8_stops_at_max_turns() -> None:
-    # max_tool_calls=1 -> MAX_TURNS=3. Unknown tool doesn't consume call budget, so loop hits MAX_TURNS.
     provider, client, _ = _make_provider(
-        create_script=[
-            _Resp(stop_reason="tool_use", content=[_ToolUseBlock(id="u1", name="unknown", input={})]),
-            _Resp(stop_reason="tool_use", content=[_ToolUseBlock(id="u2", name="unknown", input={})]),
-            _Resp(stop_reason="tool_use", content=[_ToolUseBlock(id="u3", name="unknown", input={})]),
-            _Resp(stop_reason="tool_use", content=[_ToolUseBlock(id="u4", name="unknown", input={})]),
-        ],
-        parse_script=[_Resp(stop_reason="end_turn", content=[], parsed_output=_Answer(value="capped"))],
+        [
+            _fc_resp([("u1", "unknown", {})]),
+            _fc_resp([("u2", "unknown", {})]),
+            _fc_resp([("u3", "unknown", {})]),
+            _parse_resp("capped"),
+        ]
     )
     ans, recs = await provider.tool_loop(
         agent="investigator",
-        model="claude-sonnet-5-6",
+        model="gemini-3.8-flash",
         effort="medium",
         system="sys",
         user="go",
@@ -320,29 +337,20 @@ async def test_8_stops_at_max_turns() -> None:
     )
     assert ans.value == "capped"
     assert len(recs) == 3
-    assert [kind for kind, _ in client.messages.requests] == ["create", "create", "create", "parse"]
+    assert [is_parse for is_parse, _ in client.aio.models.requests] == [False, False, False, True]
 
 
 async def test_9_messages_invariant_every_request() -> None:
     provider, client, usage_calls = _make_provider(
-        create_script=[
-            _Resp(
-                stop_reason="tool_use",
-                content=[
-                    _ToolUseBlock(id="a1", name="echo", input={"text": "one"}),
-                    _ToolUseBlock(id="a2", name="echo", input={"text": "two"}),
-                ],
-            ),
-            _Resp(
-                stop_reason="tool_use",
-                content=[_ToolUseBlock(id="b1", name="echo", input={"text": "three"})],
-            ),
-        ],
-        parse_script=[_Resp(stop_reason="end_turn", content=[], parsed_output=_Answer(value="invariant-ok"))],
+        [
+            _fc_resp([("a1", "echo", {"text": "one"}), ("a2", "echo", {"text": "two"})]),
+            _fc_resp([("b1", "echo", {"text": "three"})]),
+            _parse_resp("invariant-ok"),
+        ]
     )
     ans, _ = await provider.tool_loop(
         agent="investigator",
-        model="claude-sonnet-5-6",
+        model="gemini-3.8-flash",
         effort="medium",
         system="sys",
         user="go",
@@ -354,15 +362,22 @@ async def test_9_messages_invariant_every_request() -> None:
     assert ans.value == "invariant-ok"
     assert len(usage_calls) == 3
 
-    for _kind, msgs in client.messages.requests:
-        assert msgs[-1]["role"] == "user"
-        pending_tool_ids: set[str] = set()
-        for msg in msgs:
-            content = msg["content"]
-            if msg["role"] == "assistant" and isinstance(content, list):
-                pending_tool_ids = {b.id for b in content if getattr(b, "type", None) == "tool_use"}
-            elif msg["role"] == "user" and isinstance(content, list):
-                got_ids = {b["tool_use_id"] for b in content if isinstance(b, dict) and b.get("type") == "tool_result"}
-                assert pending_tool_ids == got_ids
-                pending_tool_ids = set()
-        assert not pending_tool_ids
+    for _is_parse, contents in client.aio.models.requests:
+        assert contents[-1].role == "user"
+        pending_ids: list[str] = []
+        for msg in contents:
+            if msg.role == "model":
+                pending_ids = [
+                    p.function_call.id
+                    for p in (msg.parts or [])
+                    if getattr(p, "function_call", None) is not None
+                ]
+            elif msg.role == "user" and pending_ids:
+                got_ids = [
+                    p.function_response.id
+                    for p in (msg.parts or [])
+                    if getattr(p, "function_response", None) is not None
+                ]
+                assert pending_ids == got_ids
+                pending_ids = []
+        assert not pending_ids

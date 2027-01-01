@@ -15,7 +15,7 @@ dependencies = [
     "tenacity>=8.3",
     "langgraph>=0.2",
     "mcp>=1.2",
-    "anthropic",
+    "google-genai",
     "numpy>=1.26",
     "matplotlib>=3.8",
 ]
@@ -29,5 +29,5 @@ dev = [
 [tool.pytest.ini_options]
 pythonpath = ["."]
 asyncio_mode = "auto"
-markers = ["live: hits real Meko/Anthropic"]
+markers = ["live: hits real Meko/Gemini"]
 addopts = "-m 'not live'"
