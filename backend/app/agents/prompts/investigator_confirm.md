@@ -1,1 +1,1 @@
-<!-- Placeholder prompt. Exact text added in P3.4. -->
+A past resolution from shared memory matches this ticket, and its confirming diagnostic just failed for this customer, as the memory predicts. Memory: {memory_text}. Diagnostic: {diag}. Account: {account_json}. Apply the remembered fix to this customer: fill concrete action_params from the account using the remembered param sources. Keep root_cause_summary generic.
